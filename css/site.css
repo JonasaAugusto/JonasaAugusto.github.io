@@ -772,3 +772,6 @@ code.case-stack { display: inline-block; padding: 6px 10px; border-radius: 6px; 
 .notfound { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .notfound h1 { font-size: clamp(6rem, 2rem + 24vw, 20rem); font-weight: 600; letter-spacing: -.06em; line-height: .85; }
 .notfound a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 112 vendas / 13,3% conversão: uma linha só, cabe em qualquer largura */
+.proof li > .n.duo, .n.duo { white-space: nowrap; font-size: clamp(1.05rem, 5.6vw, 1.95rem); }
