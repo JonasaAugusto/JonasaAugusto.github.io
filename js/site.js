@@ -173,6 +173,20 @@
   var cvLangBtn = d.getElementById('cv-lang-btn');
   if (cvLangBtn) cvLangBtn.addEventListener('click', function () { setCv(cvLang === 'pt' ? 'en' : 'pt'); });
 
+  /* ---------- "Sobre mim": quando não cabe na linha dos botões, ocupa a largura deles ---------- */
+  var acts = d.querySelector('.hero-actions'), about = d.querySelector('.btn-about');
+  if (acts && about) {
+    var fitAbout = function () {
+      acts.classList.remove('about-wrap');
+      if (!matchMedia('(min-width: 1101px)').matches) return;
+      var first = acts.querySelector('.btn');
+      if (about.getBoundingClientRect().top > first.getBoundingClientRect().top + 4) acts.classList.add('about-wrap');
+    };
+    fitAbout();
+    if ('ResizeObserver' in window) new ResizeObserver(fitAbout).observe(acts.parentElement); else addEventListener('resize', fitAbout);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitAbout);
+  }
+
   /* ---------- botões magnéticos (ponteiro fino, sem reduced motion) ---------- */
   if (fine.matches && !reduce.matches) {
     d.querySelectorAll('.hero-actions .btn, .ctrl').forEach(function (b) {
