@@ -4,7 +4,7 @@
 
 ### Métricas da F5 atualizadas (30/11/2026)
 - Cadastros que viram proposta: de ~89% para **93%** em novembro (410 de 443 tentativas, 13 a 30/11; 95% na última semana), medido pela auditoria diária do robô.
-- Nova métrica de vendas do chatbot antes de a operadora endurecer o crivo (13/10 a 10/11): 51 vendas instaladas, mediana de 1 por dia e ~10 por semana, ticket médio de R$ 138/mês na mensalidade cheia, ~R$ 7 mil de recorrência mensal e 6,2% de conversão final.
+- Nova métrica de vendas do chatbot (14/10 a 21/11): 112 vendas (86 instaladas), mediana de 2 por dia e 18 por semana, ticket médio de R$ 134/mês na mensalidade cheia, ~R$ 15 mil de recorrência mensal e 5,7% de conversão.
 
 ### Auditoria de portfólio (posicionamento, credibilidade, performance)
 - Cargo "CEO" virou "Fundador e Engenheiro de Software" no site e nos CVs; posicionamento "Engenheiro de Software, backend em Python e C#" (título, metatags, JSON-LD, og-image).
