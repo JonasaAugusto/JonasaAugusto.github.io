@@ -816,3 +816,7 @@ code.case-stack { display: inline-block; padding: 6px 10px; border-radius: 6px; 
   .proof .n-what { font-size: .875rem; line-height: 1.38; }
   .proof .n-src { font-size: .8125rem; }
 }
+/* Celular e tablet: a primeira tela é só nome, chamada e botões; os resultados aparecem depois do scroll */
+@media (max-width: 1100px) {
+  .hero-main { min-height: calc(100svh - var(--header-h) - 40px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 24px; }
+}
