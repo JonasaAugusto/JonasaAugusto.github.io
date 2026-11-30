@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>F5 Tecnologia case study | Jonas Augusto</title>
-  <meta name="description" content="Internship at F5 Tecnologia: CRM dashboard first call from 73.7 s to 0.08 s, automated WhatsApp registrations from 43% to ~89% and an after-sales agent rebuilt and tested over 17 rounds, with diagnosis, fixes and limits.">
+  <meta name="description" content="Internship at F5 Tecnologia: CRM dashboard first call from 73.7 s to 0.08 s, automated WhatsApp registrations from 43% to 93% and an after-sales agent rebuilt and tested over 17 rounds, with diagnosis, fixes and limits.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://jonasaaugusto.github.io/en/cases/f5/">
   <link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/casos/f5/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jonas Augusto">
   <meta property="og:title" content="F5 Tecnologia case study | Jonas Augusto">
-  <meta property="og:description" content="Internship at F5 Tecnologia: CRM dashboard first call from 73.7 s to 0.08 s, automated WhatsApp registrations from 43% to ~89% and an after-sales agent rebuilt and tested over 17 rounds, with diagnosis, fixes and limits.">
+  <meta property="og:description" content="Internship at F5 Tecnologia: CRM dashboard first call from 73.7 s to 0.08 s, automated WhatsApp registrations from 43% to 93% and an after-sales agent rebuilt and tested over 17 rounds, with diagnosis, fixes and limits.">
   <meta property="og:image" content="https://jonasaaugusto.github.io/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -70,7 +70,7 @@
     <div class="case">
       <nav class="case-nav" aria-label="Case studies">
         <a href="#f5-caso-plataforma">Service platform</a>
-        <a href="#f5-caso-cadastro">Automated sales: ~89% of registrations</a>
+        <a href="#f5-caso-cadastro">Automated sales: 93% of registrations</a>
         <a href="#f5-caso-posvenda">After-sales agent: rebuild and mega test</a>
         <a href="#f5-caso-conducao">How the work was run</a>
       </nav>
@@ -216,7 +216,7 @@
       </details>
       </section>
       <section class="case-block" id="f5-caso-cadastro" aria-labelledby="f5-cad-t">
-      <h2 id="f5-cad-t">Automated sales on WhatsApp: from 43% to ~89% of registrations completed</h2>
+      <h2 id="f5-cad-t">Automated sales on WhatsApp: from 43% to 93% of registrations completed</h2>
       <p class="case-lead">Work from my internship at F5 Tecnologia: find out, with production data, why the automated registration was failing, and fix the causes instead of the symptoms.</p>
 
       <h3>Context</h3>
@@ -230,7 +230,7 @@
         <li>registration was slow;</li>
         <li>proposals were redone several times for no apparent reason.</li>
       </ul>
-      <p>The share of registrations that became a proposal was <strong>43%</strong>, and it dropped as low as <strong>29%</strong> in October. After the fix, in November, it reached about <strong>89%</strong>.</p>
+      <p>The share of registrations that became a proposal was <strong>43%</strong>, and it dropped as low as <strong>29%</strong> in October. After the fix, in November, it reached <strong>93%</strong> (410 of 443 attempts, 11/13–11/30) and <strong>95%</strong> in the last week.</p>
 
       <h3>Diagnosis: measure before changing anything</h3>
       <p>I cross-checked three sources: the timestamped step-by-step log of every robot run, the API request log, and the message history of the conversations. Three findings came out of it:</p>
@@ -250,7 +250,7 @@
 
       <h3>Results</h3>
       <div class="case-metrics">
-        <div><strong>~89%</strong><span>registrations that become a proposal, per attempt (was 29–43%)</span></div>
+        <div><strong>93%</strong><span>registrations that become a proposal, per attempt (was 29–43%)</span></div>
         <div><strong>0</strong><span>silent redos per day (were 7)</span></div>
         <div><strong>4 s</strong><span>wait to answer an off-script question (was a fixed 15 s)</span></div>
       </div>
@@ -259,7 +259,7 @@
           <caption class="sr-only">Before and after the registration fixes</caption>
           <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Registrations that become a proposal</th><td><span class="lbl" aria-hidden="true">Before</span><span>29–43%</span></td><td class="after"><span class="lbl" aria-hidden="true">After</span><span>~89% per attempt</span></td></tr>
+            <tr><th scope="row">Registrations that become a proposal</th><td><span class="lbl" aria-hidden="true">Before</span><span>29–43%</span></td><td class="after"><span class="lbl" aria-hidden="true">After</span><span>93% per attempt</span></td></tr>
             <tr><th scope="row">Silent redos per day</th><td><span class="lbl" aria-hidden="true">Before</span><span>7</span></td><td class="after"><span class="lbl" aria-hidden="true">After</span><span>0</span></td></tr>
             <tr><th scope="row">Wait to answer an off-script question</th><td><span class="lbl" aria-hidden="true">Before</span><span>Fixed 15 s</span></td><td class="after"><span class="lbl" aria-hidden="true">After</span><span>4 s (question) / 8 s (free text)</span></td></tr>
             <tr><th scope="row">Response time after a button tap</th><td><span class="lbl" aria-hidden="true">Before</span><span>—</span></td><td class="after"><span class="lbl" aria-hidden="true">After</span><span>~2 s</span></td></tr>
@@ -267,6 +267,16 @@
         </table>
       </div>
       <p>The median registration time went up slightly, and that is an effect of the success: before, half of the runs died early; now almost all of them go through to the final validation.</p>
+
+      <h3>Sales before the credit check got stricter</h3>
+      <p>From 10/13 to 11/10/2026 (until the operator started requiring documents from about 3 in 4 customers), the chatbot closed <strong>51 installed sales</strong> (61 counting those awaiting installation). Prices below are the <strong>full monthly price</strong>, after the discount months.</p>
+      <div class="case-metrics">
+        <div><strong>51</strong><span>installed sales in 4 weeks (median of 1 per day, ~10 per week)</span></div>
+        <div><strong>R$ 138</strong><span>average monthly ticket at full price</span></div>
+        <div><strong>~R$ 7k</strong><span>monthly recurring revenue from those sales</span></div>
+        <div><strong>6.2%</strong><span>of leads became an installed sale (7.6% counting awaiting installation; 660 leads)</span></div>
+      </div>
+      <p>The price of each sale is derived from the registration job (plan, payment method, add-ons) and the price catalog, because the CRM proposal does not carry the price. Status as of 11/30/2026.</p>
 
       <h3>November: diagnosing a conversion drop with a control group</h3>
 <p>Measuring before and after by cohort, with the human team (which does not use the robot) as a control group, I showed that the drop came from a change in the carrier's policy: from 11/10/2026, almost every CPF started going to identity confirmation by document (from ~30% to ~84%), and both fronts fell the same night.</p>

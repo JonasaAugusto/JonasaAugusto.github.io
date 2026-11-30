@@ -103,7 +103,7 @@
       if (to < 1) from = 73.7; /* 73,7 s → 0,08 s */
       else if (to === 27) from = 900;
       else if (to === 2.25) from = 35;
-      else if (to === 89) from = 43;
+      else if (to === 93) from = 43;
       (function tick(t) {
         var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
         el.textContent = fmt(from + (to - from) * e, el);

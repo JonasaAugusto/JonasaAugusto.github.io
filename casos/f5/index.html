@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estudo de caso F5 Tecnologia | Jonas Augusto</title>
-  <meta name="description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para ~89% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
+  <meta name="description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://jonasaaugusto.github.io/casos/f5/">
   <link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/casos/f5/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Jonas Augusto">
   <meta property="og:title" content="Estudo de caso F5 Tecnologia | Jonas Augusto">
-  <meta property="og:description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para ~89% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
+  <meta property="og:description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
   <meta property="og:image" content="https://jonasaaugusto.github.io/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -70,7 +70,7 @@
     <div class="case">
       <nav class="case-nav" aria-label="Estudos de caso">
         <a href="#f5-caso-plataforma">Plataforma de atendimento</a>
-        <a href="#f5-caso-cadastro">Venda automatizada: ~89% dos cadastros</a>
+        <a href="#f5-caso-cadastro">Venda automatizada: 93% dos cadastros</a>
         <a href="#f5-caso-posvenda">Agente de pós-venda: reconstrução e mega teste</a>
         <a href="#f5-caso-conducao">Como o trabalho foi conduzido</a>
       </nav>
@@ -216,7 +216,7 @@
       </details>
       </section>
       <section class="case-block" id="f5-caso-cadastro" aria-labelledby="f5-cad-t">
-      <h2 id="f5-cad-t">Venda automatizada no WhatsApp: de 43% para ~89% de cadastros concluídos</h2>
+      <h2 id="f5-cad-t">Venda automatizada no WhatsApp: de 43% para 93% de cadastros concluídos</h2>
       <p class="case-lead">Trabalho do meu estágio na F5 Tecnologia: descobrir, com dados de produção, por que o cadastro automático falhava, e corrigir as causas em vez dos sintomas.</p>
 
       <h3>Contexto</h3>
@@ -230,7 +230,7 @@
         <li>o cadastro era lento;</li>
         <li>propostas eram refeitas várias vezes sem motivo aparente.</li>
       </ul>
-      <p>A taxa de cadastros que viravam proposta estava em <strong>43%</strong> e chegou a cair para <strong>29%</strong> em outubro. Depois da correção, em novembro, chegou a ~<strong>89%</strong>.</p>
+      <p>A taxa de cadastros que viravam proposta estava em <strong>43%</strong> e chegou a cair para <strong>29%</strong> em outubro. Depois da correção, em novembro, chegou a <strong>93%</strong> (410 de 443 tentativas, 13 a 30/11) e a <strong>95%</strong> na última semana.</p>
 
       <h3>Diagnóstico: medir antes de mexer</h3>
       <p>Cruzei três fontes: o passo a passo com horário de cada execução do robô, o log de requisições da API e o histórico de mensagens do atendimento. Saíram três descobertas:</p>
@@ -250,7 +250,7 @@
 
       <h3>Resultados</h3>
       <div class="case-metrics">
-        <div><strong>~89%</strong><span>cadastros que viram proposta, por tentativa (era 29–43%)</span></div>
+        <div><strong>93%</strong><span>cadastros que viram proposta, por tentativa (era 29–43%)</span></div>
         <div><strong>0</strong><span>refações silenciosas por dia (eram 7)</span></div>
         <div><strong>4 s</strong><span>espera para responder pergunta fora do roteiro (eram 15 s fixos)</span></div>
       </div>
@@ -259,7 +259,7 @@
           <caption class="sr-only">Antes e depois das correções no cadastro</caption>
           <thead><tr><th scope="col">Métrica</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Cadastros que viram proposta</th><td><span class="lbl" aria-hidden="true">Antes</span><span>29–43%</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>~89% por tentativa</span></td></tr>
+            <tr><th scope="row">Cadastros que viram proposta</th><td><span class="lbl" aria-hidden="true">Antes</span><span>29–43%</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>93% por tentativa</span></td></tr>
             <tr><th scope="row">Refações silenciosas por dia</th><td><span class="lbl" aria-hidden="true">Antes</span><span>7</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>0</span></td></tr>
             <tr><th scope="row">Espera para responder pergunta fora do roteiro</th><td><span class="lbl" aria-hidden="true">Antes</span><span>15 s fixos</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>4 s (pergunta) / 8 s (texto livre)</span></td></tr>
             <tr><th scope="row">Tempo de resposta a clique em botão</th><td><span class="lbl" aria-hidden="true">Antes</span><span>—</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>~2 s</span></td></tr>
@@ -267,6 +267,16 @@
         </table>
       </div>
       <p>O tempo mediano do cadastro subiu um pouco, e isso é efeito do sucesso: antes, metade das execuções morria cedo; agora quase todas vão até a validação final.</p>
+
+      <h3>Vendas antes de a operadora endurecer o crivo</h3>
+      <p>De 13/10 a 10/11/2026 (até a operadora passar a exigir documento de cerca de 3 em 4 clientes), o chatbot fechou <strong>51 vendas instaladas</strong> (61 contando as que aguardavam instalação). Os valores abaixo são da <strong>mensalidade cheia</strong>, depois dos meses de desconto.</p>
+      <div class="case-metrics">
+        <div><strong>51</strong><span>vendas instaladas em 4 semanas (mediana de 1 por dia, ~10 por semana)</span></div>
+        <div><strong>R$ 138</strong><span>ticket médio mensal na mensalidade cheia</span></div>
+        <div><strong>~R$ 7 mil</strong><span>de receita recorrente por mês dessas vendas</span></div>
+        <div><strong>6,2%</strong><span>dos leads viraram venda instalada (7,6% contando as que aguardavam instalação; 660 leads)</span></div>
+      </div>
+      <p>O preço de cada venda foi derivado do job de cadastro (plano, forma de pagamento, opcionais) e do catálogo de preços, porque a proposta do CRM não traz o valor. Status de 30/11/2026.</p>
 
       <h3>Novembro: diagnóstico de queda de conversão com grupo de controle</h3>
 <p>Medindo antes e depois por coorte, com a equipe humana (que não usa o robô) como grupo de controle, mostrei que a queda vinha de uma mudança de política da operadora: a partir de 10/11/2026, quase todo CPF passou a ir para confirmação de identidade por documento (de ~30% para ~84%), e as duas frentes caíram na mesma noite.</p>
