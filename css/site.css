@@ -515,8 +515,8 @@ input, textarea { caret-color: var(--ink); }
 .n { font-family: var(--mono); font-feature-settings: 'zero', 'tnum'; font-size: clamp(2rem, 1.1rem + 2.6vw, 3.75rem); font-weight: 440; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
 .n .from { color: var(--soft); }
 .n .arr { color: var(--soft); font-weight: 300; margin: 0 .4em; }
-.n.duo { white-space: normal; line-height: 1.1; }
-.n.duo .g { white-space: nowrap; }
+.n.duo { white-space: nowrap; font-size: clamp(1.05rem, 5vw, 1.95rem); }
+.n.duo .arr { margin: 0 .3em; }
 .n-what { font-size: .9375rem; line-height: 1.45; color: var(--soft); max-width: 40ch; }
 .n-what strong { color: var(--ink); font-weight: 560; }
 .n-src { font-size: .9375rem; width: fit-content; min-height: 24px; padding-block: 2px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); transition: text-decoration-color .2s; }
