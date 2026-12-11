@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estudo de caso F5 Tecnologia | Jonas Augusto</title>
-  <meta name="description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
+  <meta name="description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 83 rodadas, em piloto com clientes reais desde 02/12/2026, com diagnóstico, correções e limites.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://jonasaaugusto.github.io/casos/f5/">
   <link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/casos/f5/">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Jonas Augusto">
   <meta property="og:title" content="Estudo de caso F5 Tecnologia | Jonas Augusto">
-  <meta property="og:description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 17 rodadas, com diagnóstico, correções e limites.">
+  <meta property="og:description" content="Estágio na F5 Tecnologia: painel CRM de 73,7 s para 0,08 s, cadastros automáticos no WhatsApp de 43% para 93% e agente de pós-venda reconstruído e testado em 83 rodadas, em piloto com clientes reais desde 02/12/2026, com diagnóstico, correções e limites.">
   <meta property="og:image" content="https://jonasaaugusto.github.io/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -73,9 +73,17 @@
         <a href="#f5-caso-cadastro">Venda automatizada: 93% dos cadastros</a>
         <a href="#f5-vendas">Vendas: 112 em pouco mais de um mês</a>
         <a href="#f5-caso-posvenda">Agente de pós-venda: reconstrução e mega teste</a>
+        <a href="#f5-caso-api">API de vendas sobre um portal sem API</a>
+        <a href="#f5-caso-blip">Chatbot na Blip: 299 blocos com guardas</a>
+        <a href="#f5-caso-painel">Painel de operação</a>
+        <a href="#f5-caso-numeros">Celulares Android em servidor</a>
         <a href="#f5-caso-conducao">Como o trabalho foi conduzido</a>
       </nav>
-      <p class="case-lead">No estágio na F5 Tecnologia (Mai 2026 – Presente · Remoto) trabalho em três frentes de agentes sobre WhatsApp: venda de planos de TV por assinatura (chatbot na Blip e robô que preenche a proposta no portal da operadora), cadastro de clientes em programas de desconto na conta de luz, com parceiros de energia, e um agente de relacionamento e pós-venda, reconstruído do zero em novembro de 2026.</p>
+      <ul>
+        <li><strong>Problema.</strong> Venda e atendimento no WhatsApp que travavam: só 43% dos cadastros automáticos viravam proposta, o painel levava 73,7 s para abrir e o agente de pós-venda não tinha prova de que respondia certo.</li>
+        <li><strong>Meu papel.</strong> Estagiário na F5 Tecnologia (Mai 2026 – Presente · Remoto), de ponta a ponta em três frentes de agentes no WhatsApp (venda de TV por assinatura, desconto na conta de luz, pós-venda): diagnóstico com dados de produção, código, testes e operação.</li>
+        <li><strong>Resultados.</strong> Painel de 73,7 s para 0,08 s (15/10/2026); cadastros que viram proposta de 43% para 93% (nov/2026); 112 vendas em pouco mais de um mês; agente de pós-venda de 44 para 99 em 83 rodadas, em piloto com clientes reais desde 02/12/2026.</li>
+      </ul>
       <section class="case-block" id="f5-caso-plataforma" aria-labelledby="f5-plat-t">
       <h2 id="f5-plat-t">F5: atendimento automático de desconto na conta de luz</h2>
       <p class="case-lead">Desenvolvimento: F5 Tecnologia. Entrega: bot de atendimento no WhatsApp, integração com os parceiros de energia e painel de operação.</p>
@@ -89,150 +97,33 @@
             <tr><th scope="row">Orquestração</th><td><span class="lbl" aria-hidden="true">Antes</span><span>Agente de IA livre, imprevisível, difícil de auditar e de testar</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>Máquina de estados determinística; a IA só classifica e responde dúvidas sob regras</span></td></tr>
             <tr><th scope="row">Esteira de cadastro nos parceiros</th><td><span class="lbl" aria-hidden="true">Antes</span><span>Etapas que nunca eram executadas</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>Esteira completa, cada passo idempotente</span></td></tr>
             <tr><th scope="row">Acompanhamento das propostas</th><td><span class="lbl" aria-hidden="true">Antes</span><span>Dependia de o cliente avisar</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>Leitura automática dos portais, sem depender do cliente avisar</span></td></tr>
-            <tr><th scope="row">Falha de um portal</th><td><span class="lbl" aria-hidden="true">Antes</span><span>Chegava ao cliente</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>Nova tentativa automática e última leitura válida mantida</span></td></tr>
-            <tr><th scope="row">Observabilidade</th><td><span class="lbl" aria-hidden="true">Antes</span><span>Logs dispersos</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>Painel com funil, saúde das integrações e auditoria</span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="case-metrics two">
-        <div><strong>320+</strong><span>Qualidade: mais de 320 testes automatizados</span></div>
+        <div><strong>478</strong><span>Qualidade: 478 testes automatizados (contagem estática, 06/11/2026)</span></div>
         <div><strong>Poucos dias</strong><span>Prazo: do mapeamento ao ar, em poucos dias de desenvolvimento</span></div>
       </div>
-      <h3>O desafio</h3>
-      <ul>
-        <li>Atendimento por IA livre era imprevisível, difícil de auditar e de testar.</li>
-        <li>Integrações com portais de parceiros, cada um com regras, campos obrigatórios e análise próprios.</li>
-        <li>Etapas da esteira dos parceiros que nunca eram executadas, deixando propostas paradas sem ninguém perceber.</li>
-        <li>Dados dispersos, sem uma visão única da operação.</li>
-      </ul>
       <h3>Decisões de engenharia</h3>
       <ul>
         <li><span><strong>Máquina de estados determinística no lugar de agente livre.</strong></span> <span>A IA fica restrita a classificação e dúvidas, sob regras rígidas e uma tabela de respostas aprovadas, para que o fluxo seja testável e auditável.</span></li>
         <li><span><strong>Integração idempotente.</strong></span> <span>Cada passo roda uma única vez e uma nova tentativa retoma exatamente do passo que faltou, com bloqueio de reenvios que o parceiro penaliza.</span></li>
-        <li><span><strong>Ordem de consulta entre parceiros e minimização de dados.</strong></span> <span>O parceiro principal é consultado primeiro; o secundário só recebe o cadastro se o principal não aprovar, e nenhum dado vai a um parceiro sem necessidade.</span></li>
         <li><span><strong>OCR com dupla leitura e desempate.</strong></span> <span>A conta de luz é lida duas vezes e uma terceira leitura desempata divergências.</span></li>
-        <li><span><strong>Consulta cadastral cruzada com os campos de cada portal.</strong></span> <span>A partir do CPF, o sistema consulta uma base cadastral e cruza o resultado, campo por campo, com o que cada portal exige, de modo que o que já se sabe não é pedido de novo.</span></li>
         <li><span><strong>Segurança de dados.</strong></span> <span>Cache cifrado, CPF nunca em claro em disco, dados mascarados nas telas e credenciais fora do código.</span></li>
-        <li><span><strong>Leitura periódica dos portais.</strong></span> <span>Os portais são lidos automaticamente, e se um portal falha o sistema mantém a última leitura válida. Um vigia reaplica as integrações após atualizações.</span></li>
-        <li><span><strong>Painel de operação.</strong></span> <span>Documentação do fluxo gerada a partir do próprio código, registros de chamadas, estado de credenciais, portais e WhatsApp, e auditoria das ações.</span></li>
-        <li><span><strong>Ferramentas MCP.</strong></span> <span>As integrações são expostas como ferramentas MCP, com simulação por padrão e confirmação explícita para gravar.</span></li>
       </ul>
       <h3>Qualidade</h3>
       <ul>
-        <li>Mais de 320 testes automatizados cobrem cada etapa, cada desvio e cada integração.</li>
-        <li>Testes de mutação provam que cada correção é de fato detectada.</li>
-        <li>Ensaio real em produção, sem enviar nada aos parceiros, antes de ligar o número.</li>
+        <li>478 testes automatizados (contagem estática, 06/11/2026) cobrem cada etapa, cada desvio e cada integração.</li>
         <li>Auditoria das integrações contra a documentação oficial dos parceiros, que revelou etapas nunca executadas: envio do documento, forma de pagamento e cadastro dos contatos.</li>
       </ul>
-      <h3>Tecnologias</h3>
-      <p class="case-stack">Python (FastAPI), WhatsApp via gateway próprio, OCR com dupla leitura, integrações REST, cache cifrado, React, Linux, MCP, pytest. Também nos blocos anteriores: TypeScript, Node.js, BullMQ, Baileys, DeepSeek, PostgreSQL (pgvector), Redis, Blip, Playwright, Docker, nginx.</p>
-      <details class="case-more case-old"><summary>Estudo de caso anterior, completo (plataformas de conversão de leads e de pós-venda)</summary>
-      <p class="case-lead">Duas plataformas em produção na F5 Tecnologia, ambas com agentes de IA sobre WhatsApp. A primeira converte leads: recebe o contato, conduz o atendimento com um agente de IA, coleta dados, gera propostas junto a um parceiro financeiro e cadastra clientes em programas de energia. A segunda cuida de relacionamento e pós-venda: agente de IA com DeepSeek e tool calling, painel CRM reformulado e ajustes de cadência na Blip (o agente foi validado em sandbox e em stack de homologação em 23/10/2026, e o painel e a Blip estão em produção). Atuei de ponta a ponta: arquitetura, agente, integrações, infraestrutura e confiabilidade.</p>
-
-      <h3>Plataforma de Relacionamento e Pós-venda: primeira versão (23/10/2026)</h3>
-      <p>O pós-venda dependia de contato manual e de um painel legado lento: quem acabava de ser habilitado não recebia orientação sobre os benefícios que já tinha pagos e o aviso de fatura chegava tarde. A meta foi criar uma camada de relacionamento contínuo (boas-vindas, jornada de benefícios, briefing diário e alertas de cobrança) sem aumentar a equipe, e modernizar o painel e a integração com a Blip sem parar a operação.</p>
-      <ul>
-        <li>Arquitetura em 7 serviços com Docker Compose numa VPS Ubuntu: gateway de WhatsApp (Baileys), agente de IA, workers, API do painel, PostgreSQL 16 com pgvector e Redis (BullMQ). Só o SSH e a API do painel ficam expostos ao host, a sessão do WhatsApp é cifrada em AES-256-GCM e o deploy passa por GitHub Actions com revisor obrigatório.</li>
-        <li>Decisões de projeto: regras fixas determinísticas antes do modelo (cancelamento, pedido de humano, contestação), raciocínio do modelo ligado por política só onde compensa (custo médio de US$ 0,0007 por turno), RAG híbrido com dois níveis de confiança e tabela de envios como fonte da verdade, com idempotência por chave.</li>
-        <li>Mais de 750 testes automatizados e mais de 2.600 casos de fuzz e ataque, em sandbox. Entre os resultados: 82 rodadas de jailbreak e prompt injection com 0 falhas, 60.000 mensagens de 3.000 remetentes no buffer do gateway com 0 perdas e 111 turnos concorrentes com a DeepSeek real, com p95 de 8 s. Os testes também acharam um ReDoS e um pool de banco sem timeout, ambos corrigidos.</li>
-        <li>Painel CRM reformulado: funil de 9 estágios com definição única, dados conferidos com os portais a cada 10 minutos (0 divergências em 1.960 itens), primeira chamada de 73,7 s para 0,08 s com montagem em segundo plano e ETag/304, e CRM das conversas da Blip espelhado no painel, com o Blip Desk sincronizado nos dois sentidos.</li>
-      </ul>
-
-      <h3>Otimização do Painel: Antes e Depois</h3>
-      <p>Medido em 15/10/2026 no servidor de produção (15:44 às 16:05, commit 4524c3e).</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Otimização do painel: antes e depois">
-        <table>
-          <thead><tr><th>Medida</th><th>Antes</th><th>Depois</th></tr></thead>
-          <tbody>
-            <tr><td>Abrir o painel (1ª chamada)</td><td>73,7 s</td><td class="after">0,08 s</td></tr>
-            <tr><td>Snapshot após 31 s parado</td><td>41,8 s</td><td class="after">0,07 s</td></tr>
-            <tr><td>Atualização sem mudança</td><td>4,6 s · 1,0 MB</td><td class="after">0,01 s · 0 bytes (304)</td></tr>
-            <tr><td>Funil do chatbot da Blip</td><td>erro 500</td><td class="after">0,03 s</td></tr>
-            <tr><td>Primeira tela após reiniciar</td><td>25–74 s</td><td class="after">5,6 s</td></tr>
-            <tr><td>Painel fora do ar no reinício</td><td>95 s</td><td class="after">1 s</td></tr>
-            <tr><td>Montagem completa dos dados</td><td>41–74 s (na requisição)</td><td class="after">31 s fria · 3,6–13,7 s depois (fora da requisição)</td></tr>
-            <tr><td>Memória</td><td>268 MB + 410 MB de swap</td><td class="after">264 MB, sem swap</td></tr>
-            <tr><td>Ficha do lead da Blip (cache frio)</td><td>~5 s</td><td class="after">0,05–0,07 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Causas e correções: o cache de 25 s vencia antes do próximo pedido (30 s) e remontava tudo dentro da requisição, com trava; agora uma thread monta a cada 60 s (a cada 5 min sem uso), fora da requisição. A montagem relia cerca de 7 mil arquivos, um stat por lead e o .env 4.751 vezes; passou a leitura incremental (lead em memória por mtime e tamanho, criação por arquivo, .env por versão). As esperas externas (status dos WhatsApps de até 13 s, 268 chamadas ao Chatwoot, consulta da Blip sem índice) foram resolvidas com sessão reaproveitada, índice na consulta e status do gateway em cache de 3 min. Os 11 MB convertidos e comprimidos com gzip nível 9 a cada pedido viraram resposta pronta por variante (JSON e gzip) com ETag e 304.</p>
-      <p>Outros ajustes: o serviço encerra em 5 s (antes 90 s); o navegador atualiza a cada 60 s e pausa com a aba escondida; o painel abre na hora com a última cópia gravada em disco (permissão 600); o erro 500 era um KeyError em cadastro, sem filtro de período; 95 testes do painel passam (6 novos). Limites: os números podem ter até 60 s de atraso e, por cerca de 30 s após reiniciar, aparece a última cópia (até 6 h).</p>
-
-      <h3>Arquitetura Distribuída</h3>
-      <p>Numa primeira fase, separei a carga em 2 VPS: uma leve para webhook, agente de IA e orquestração; outra dedicada à automação de navegador (Playwright), que consumia CPU e memória pesadamente. Para equilibrar ainda mais o desempenho, criei uma API própria em FastAPI que descarregava parte do processamento para a VPS com mais memória, aliviando a VPS mais limitada. O isolamento eliminou a contenção de recursos e estabilizou o atendimento em tempo real.</p>
-      <p>Mais adiante, a saída do canal oficial de WhatsApp (WABA) para números não-oficiais via Baileys mudou o cenário por completo: o Baileys não replica a mesma arquitetura de atendimento e estruturação de conversas que a API oficial oferecia. Isso exigiu uma migração completa de infraestrutura: contratei uma terceira VPS e transferi toda a operação pra lá. Nesse novo cenário, a API FastAPI de balanceamento deixou de fazer sentido, e o mesmo período de migração exigiu a criação, do zero, de um servidor de ferramentas via MCP para resolver a lacuna estrutural do novo canal (ver seção abaixo).</p>
-
-      <h3>O Que Construí</h3>
-      <ul>
-        <li>Agente de IA generativa (LLM com fallback), com engenharia de prompt estruturada por etapa, contexto isolado por lead e guardrails anti-alucinação (nunca confirma um resultado sem retorno real da API).</li>
-        <li>Pipeline de OCR que lê documentos enviados pelo cliente (foto ou PDF, inclusive protegidos por senha), extrai o dado crítico de elegibilidade e detecta imagens ilegíveis solicitando reenvio automaticamente.</li>
-        <li>Máquina de estados de 9 etapas com persistência isolada por lead, permitindo retomar o atendimento exatamente de onde parou se a conversa cair.</li>
-        <li>Integração com API de parceiro financeiro (pré-análise, simulação, upload de documentos e polling assíncrono de status) e automação web de portais de parceiros externos via Playwright.</li>
-        <li>Orquestração inteligente que roteia cada lead para o parceiro correto conforme critérios de elegibilidade e localização, derivando o estado a partir do CEP quando ausente.</li>
-      </ul>
-
-      <h3>Migração para Arquitetura de Ferramentas (MCP)</h3>
-      <p>A troca do canal oficial de WhatsApp (WABA) para números não-oficiais via Baileys tirou do agente uma capacidade estrutural que a API oficial garantia nativamente: um jeito padronizado de organizar e interpretar o fluxo de conversa. Sem isso, o agente corria o risco de "fingir" que executava ações internamente, sem de fato completar o cadastro.</p>
-      <p>A solução foi criar do zero um servidor MCP (Model Context Protocol), reconstruindo o funil inteiro como um conjunto de ferramentas que o próprio agente chama durante a conversa, no mesmo turno em que decide agir. Cada ferramenta (checagem de cobertura, coleta de dados, criação de proposta, simulação, seleção de oferta, finalização) executa contra a API real do parceiro e devolve o resultado imediatamente, reaproveitando a sessão do lead pelo telefone, independente da capacidade de estruturação de conversa que só a API oficial de WhatsApp garantia.</p>
-      <p>A trava de segurança está no código, não na conversa: a ação de finalizar cadastro só executa com confirmação explícita do lead. Se o agente tentar concluir sozinho, o sistema bloqueia a chamada.</p>
-
-      <h3>Auditoria e Correção de Falhas em Produção</h3>
-      <ul>
-        <li>Extração de dados incompleta: o agente lia o documento do cliente mas não capturava um dado crítico de elegibilidade. Cobertura subiu de 2% para 91%, incluindo histórico dos últimos 12 meses para os parceiros decidirem pela média em vez do mês isolado.</li>
-        <li>Clientes recusados sem motivo real: um segmento inteiro era bloqueado quando só uma condição específica realmente restringia esse perfil; um erro de leitura identificava clientes de duas regiões como pertencentes a um fornecedor com crédito suspenso, barrando 34 clientes; e um bloqueio de crédito continuava ativo mesmo depois de corrigida a causa raiz, negando uma proposta de alto valor já aprovada.</li>
-        <li>142 cadastros travados em silêncio: quando o lead se apresentava só pelo primeiro nome, o parceiro exigia nome completo e a proposta nunca era criada, sem ninguém pedir o dado faltante. Corrigido extraindo o nome completo direto do documento do cliente (impresso nele) e, quando ausente, com pergunta explícita.</li>
-        <li>Comunicação do agente: eliminei promessas de causa não confirmada, negativas anunciadas antes da causa ser conhecida, uso excessivo de emoji (risco de o WhatsApp marcar como spam) e perguntas em formato de formulário. Também implementei uma rotina de limpeza de contexto para impedir que o agente repetisse informações incorretas já corrigidas no sistema, mas ainda presentes no histórico da conversa.</li>
-      </ul>
-
-      <h3>Descobertas de Negócio</h3>
-      <p>Testando o funil com clientes reais, identifiquei uma restrição estrutural: um perfil específico de cliente é recusado por todos os parceiros de um segmento, já que o benefício deles não acumula com um benefício governamental equivalente, mesmo sendo um perfil bem aceito pelo parceiro financeiro. Como uma parcela relevante da base se encaixa nesse perfil, o mercado real desse segmento é bem menor do que os números brutos sugerem, dado levado à mesa com os parceiros para negociação.</p>
-
-      <h3>Problemas Que Resolvi</h3>
-      <ul>
-        <li>Webhook morto: um webhook de desfecho parou de ser entregue por 4 dias, congelando dezenas de propostas em 'processando'. Rastreei do sintoma à raiz (logs, estado no banco, polling) e implementei um job systemd de polling ativo a cada 5 minutos, recuperando 43 propostas aprovadas e reduzindo o backlog travado de 28 para 3 leads.</li>
-        <li>Race condition no takeover humano: quando um atendente entrava na conversa, o bot não pausava e ambos respondiam juntos. Corrigi com normalização robusta de telefone e uma reverificação de estado imediatamente antes de enviar, tornando o handoff humano seguro.</li>
-        <li>Latência do OCR: reduzi o tempo de OCR mais decisão de rota de 8s para 3,2s com cache inteligente (TTL) e batching de requisições.</li>
-      </ul>
-
-      <h3>Confiabilidade, Infra e Segurança</h3>
-      <ul>
-        <li>Serviços systemd com auto-restart, health checks, watchdogs de sincronização de estado e renovação automática de tokens (auto-refresh antes de expirar).</li>
-        <li>Camada de saída de rede configurável para garantir entrega confiável a serviços externos com conectividade instável, sem acoplar a lógica de negócio à infraestrutura.</li>
-        <li>Throttling com backoff exponencial para respeitar limites de taxa e operar como um cliente bem-comportado dos serviços parceiros.</li>
-        <li>Tratamento de dados sensíveis conforme LGPD: criptografia em repouso, transmissão via HTTPS com JWT, política de retenção e isolamento de contexto entre leads.</li>
-        <li>Observabilidade com logging estruturado (JSON), dashboard em tempo real e alertas automáticos (Slack/Email) para saúde das VPS e falhas de webhook.</li>
-      </ul>
-
-      <h3>Resultados</h3>
-      <div class="case-metrics">
-        <div><strong>112</strong><span>vendas fechadas pelo chatbot em pouco mais de um mês</span></div>
-        <div><strong>~R$ 15 mil/mês</strong><span>de receita recorrente gerada para a empresa (mensalidade cheia)</span></div>
-        <div><strong>43</strong><span>propostas recuperadas de um webhook morto</span></div>
-        <div><strong>91%</strong><span>captura de dado crítico de elegibilidade (era 2%)</span></div>
-        <div><strong>170+</strong><span>clientes recuperados de bloqueios indevidos</span></div>
-        <div><strong>0,08 s</strong><span>primeira chamada do painel (era 73,7 s)</span></div>
-        <div><strong>0</strong><span>divergências em 1.960 itens conferidos com os portais</span></div>
-        <div><strong>82 / 0</strong><span>rodadas de ataque ao agente / falhas</span></div>
-      </div>
-      <p class="case-stack">Stack: Python, FastAPI, TypeScript, Node.js, Fastify, BullMQ, Baileys, DeepSeek (tool calling), LangChain, MCP, Playwright, PostgreSQL (pgvector), Redis, Blip, GitHub Actions, systemd, nginx, Docker, Linux.</p>
-      </details>
       </section>
       <section class="case-block" id="f5-caso-cadastro" aria-labelledby="f5-cad-t">
       <h2 id="f5-cad-t">Venda automatizada no WhatsApp: de 43% para 93% de cadastros concluídos</h2>
       <p class="case-lead">Trabalho do meu estágio na F5 Tecnologia: descobrir, com dados de produção, por que o cadastro automático falhava, e corrigir as causas em vez dos sintomas.</p>
 
-      <h3>Contexto</h3>
-      <p>Uma revenda de uma operadora de TV por assinatura vende planos pelo WhatsApp com um chatbot. O bot conversa com o cliente e coleta os dados, e um robô (Selenium) preenche a proposta no portal da operadora: pacote, opcionais, cadastro, pagamento e validação. Quando o cadastro falha, a venda para e o cliente fica sem resposta.</p>
+      <p>Uma revenda de TV por assinatura vende planos pelo WhatsApp: um chatbot coleta os dados e um robô (Selenium) preenche a proposta no portal da operadora. Quando o cadastro falha, a venda para.</p>
 
       <h3>O problema</h3>
-      <p>A equipe comercial levantou quatro queixas:</p>
-      <ul>
-        <li>o bot parava na etapa de cadastro com vários clientes;</li>
-        <li>as respostas a perguntas fora do roteiro demoravam a chegar;</li>
-        <li>o cadastro era lento;</li>
-        <li>propostas eram refeitas várias vezes sem motivo aparente.</li>
-      </ul>
       <p>A taxa de cadastros que viravam proposta estava em <strong>43%</strong> e chegou a cair para <strong>29%</strong> em outubro. Depois da correção, em novembro, chegou a <strong>93%</strong> (410 de 443 tentativas, 13 a 30/11) e a <strong>95%</strong> na última semana.</p>
 
       <h3>Diagnóstico: medir antes de mexer</h3>
@@ -246,17 +137,11 @@
       <h3>O que foi feito</h3>
       <ul>
         <li><strong>Cadastro.</strong> Corrigi o reconhecimento do item selecionado e tirei o re-sorteio obsoleto. A refação silenciosa passou a ter limite de 1.</li>
-        <li><strong>Janela adaptativa.</strong> Pergunta reconhecida (preço, canais, instalação…) fecha a espera em 4 s, dado completo (CEP, CPF, e-mail) em 8 s, e o teto geral caiu de 15 para 8 s. O corte foi definido com dados: em 4.078 mensagens, só 2% tiveram uma segunda mensagem do cliente entre 8 e 15 s depois.</li>
-        <li><strong>Portabilidade com DDD diferente.</strong> Reproduzi a falha ao vivo no portal e descobri que o DDD da linha vinha do celular do cadastro, e não do endereço. O robô passou a ajustar o DDD e, se a operadora recusar, segue com número novo em vez de travar. No chatbot, o cliente agora confirma o número digitado e é avisado quando a portabilidade não sai.</li>
-        <li><strong>Opcionais por forma de pagamento.</strong> O item obrigatório de cada forma de pagamento passou a ser marcado antes dos demais, e a falha passou a gravar evidência completa (print e lista da tela) para diagnóstico.</li>
+        <li><strong>Janela adaptativa.</strong> 4 s para pergunta reconhecida, 8 s para dado completo, teto de 15 para 8 s. Corte por dado: em 4.078 mensagens, só 2% tiveram segunda mensagem entre 8 e 15 s.</li>
+        <li><strong>Portabilidade com DDD diferente.</strong> Reproduzi a falha ao vivo: o DDD vinha do celular do cadastro, não do endereço. O robô passou a ajustar o DDD e, se recusado, segue com número novo.</li>
       </ul>
 
       <h3>Resultados</h3>
-      <div class="case-metrics">
-        <div><strong>93%</strong><span>cadastros que viram proposta, por tentativa (era 29–43%)</span></div>
-        <div><strong>0</strong><span>refações silenciosas por dia (eram 7)</span></div>
-        <div><strong>4 s</strong><span>espera para responder pergunta fora do roteiro (eram 15 s fixos)</span></div>
-      </div>
       <div class="table-wrap results">
         <table class="results-table">
           <caption class="sr-only">Antes e depois das correções no cadastro</caption>
@@ -265,7 +150,6 @@
             <tr><th scope="row">Cadastros que viram proposta</th><td><span class="lbl" aria-hidden="true">Antes</span><span>29–43%</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>93% por tentativa</span></td></tr>
             <tr><th scope="row">Refações silenciosas por dia</th><td><span class="lbl" aria-hidden="true">Antes</span><span>7</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>0</span></td></tr>
             <tr><th scope="row">Espera para responder pergunta fora do roteiro</th><td><span class="lbl" aria-hidden="true">Antes</span><span>15 s fixos</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>4 s (pergunta) / 8 s (texto livre)</span></td></tr>
-            <tr><th scope="row">Tempo de resposta a clique em botão</th><td><span class="lbl" aria-hidden="true">Antes</span><span>—</span></td><td class="after"><span class="lbl" aria-hidden="true">Depois</span><span>~2 s</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -279,108 +163,228 @@
         <div><strong>~R$ 15 mil</strong><span>de receita recorrente por mês dessas vendas</span></div>
         <div><strong>13,3%</strong><span>de conversão</span></div>
       </div>
-      <p>O preço de cada venda foi derivado do job de cadastro (plano, forma de pagamento, opcionais) e do catálogo de preços, porque a proposta do CRM não traz o valor. Conversão: leads que chegaram de 02 a 08/11 (226 leads; 11,1% já instaladas). Status de 30/11/2026.</p>
+      <p>Preço derivado do job de cadastro e do catálogo (a proposta do CRM não traz o valor). Conversão: leads de 02 a 08/11 (226 leads). Status de 30/11/2026.</p>
 
       <h3>Novembro: diagnóstico de queda de conversão com grupo de controle</h3>
 <p>Medindo antes e depois por coorte, com a equipe humana (que não usa o robô) como grupo de controle, mostrei que a queda vinha de uma mudança de política da operadora: a partir de 10/11/2026, quase todo CPF passou a ir para confirmação de identidade por documento (de ~30% para ~84%), e as duas frentes caíram na mesma noite.</p>
-      <p><strong>Do nosso lado:</strong></p>
-      <ul>
-        <li>Conferência de e-mail antes do cadastro (domínio digitado errado, e-mail de outro CPF), com o link indo por SMS quando o e-mail não confere.</li>
-        <li>O robô parou de clicar “Enviar” por cima do link automático da operadora.</li>
-        <li>CEP flexível, com busca por rua e cidade (o CEP inválido originava 120 de 151 conversas encerradas).</li>
-        <li>Explicação de por que o CPF é pedido.</li>
-        <li>Opção de voltar ao resumo.</li>
-        <li>“Não recebi o link”: o robô refaz e reenvia automaticamente.</li>
-        <li>Painel: a etapa “Aguardando” passou a mostrar “chegou” e “está hoje”. A operadora cancela propostas paradas em ~4,5 dias, e o número do dia “encolhia”; pelo critério correto, a conversão é de 15,6%.</li>
-        <li>Testes: a suíte do robô e das regras passou de 2.300 para mais de 2.500.</li>
-      </ul>
 
-      <h3>Como trabalhei</h3>
-      <ul>
-        <li><strong>Causa raiz, não remendo.</strong> Cada correção vale para o fluxo inteiro e ficou travada por testes automatizados (mais de 2.500 na suíte do robô e das regras).</li>
-        <li><strong>Prova ao vivo.</strong> Reproduzi as falhas no portal real, com dados de teste, antes de afirmar a causa.</li>
-        <li><strong>Mudança segura em produção.</strong> Commits isolados, validador do fluxo do chatbot sem falhas antes de publicar, restart sem derrubar a API e conferência do que foi publicado.</li>
-        <li><strong>Decisão com dado.</strong> Os cortes de tempo (4 s, 8 s) saíram do histórico real de mensagens, não de palpite.</li>
-      </ul>
-
-      <h3>Tecnologias</h3>
-      <p class="case-stack">Python, Selenium, FastAPI, Blip (chatbot no WhatsApp), Salesforce (portal da operadora), pytest.</p>
       </section>
 
       <section class="case-block" id="f5-caso-posvenda" aria-labelledby="f5-pos-t">
       <h2 id="f5-pos-t">Agente de pós-venda: reconstrução e mega teste</h2>
-<p class="case-lead">Depois de uma reunião de requisitos (13/11/2026), reconstruí o agente de relacionamento e pós-venda como uma assistente 100% autônoma. A primeira versão, validada em 23/10/2026, está no estudo anterior, mais acima.</p>
+<p class="case-lead">Depois de uma reunião de requisitos (13/11/2026), reconstruí do zero o agente de relacionamento e pós-venda como uma assistente 100% autônoma. Por decisão do operador, ele está em piloto com clientes reais desde 02/12/2026, mesmo sem o portão de produção formalmente cumprido.</p>
       <div class="case-metrics">
-        <div><strong>44 → 99</strong><span>nota dos juízes LLM, da primeira rodada à melhor (99 de 100), em 17 rodadas</span></div>
-        <div><strong>172</strong><span>correções catalogadas, cada uma com reteste</span></div>
-        <div><strong>6.000+</strong><span>testes automatizados</span></div>
+        <div><strong>44 → 99</strong><span>nota dos juízes LLM: 44 na r1, 99 já na r14; 83 rodadas até 11/12/2026</span></div>
+        <div><strong>264 / 215</strong><span>correções catalogadas / aprovadas no reteste (11/12/2026)</span></div>
+        <div><strong>~4.700</strong><span>funções de teste em 337 arquivos (contagem estática, 11/12/2026)</span></div>
       </div>
       <h3>A jornada de 6 meses após a venda</h3>
 <p>Boas-vindas, ativação de benefícios, programação pelo gosto do cliente, cobrança, satisfação mensal e retenção. Os textos de cobrança são fixos e aprovados, nunca reescritos pela IA.</p>
-      <h3>Percepção de tom</h3>
-<p>O agente lê formalidade, humor e irritação. Trata por “senhor” ou “senhora” quem é formal, usa emoji só se o cliente usa, e não confunde carinho (“meu amor”, “minha filha”) com flerte.</p>
       <h3>Guardrails em código, com testes</h3>
       <ul>
         <li>Nada de fato sem fonte (canal, horário, preço).</li>
         <li>O valor citado sai só da ficha ou da fatura do cliente.</li>
         <li>Não confirma o que o cliente não confirmou.</li>
-        <li>Frequência máxima de mensagens.</li>
-        <li>Pausa após 3 mensagens sem resposta, mantendo só a cobrança.</li>
       </ul>
-      <h3>Sandbox com viagem no tempo</h3>
-<p>Cliente simulado, conversa manual, botão “próxima mensagem”, avanço de dias e de mês, e aprovação e edição de cada texto na própria bolha.</p>
-      <h3>Painel CRM</h3>
-<p>Novas áreas: Indicadores, Conversas, Sandbox e Correções. A de Correções é uma tabela com o achado, a descrição, a solução e o reteste de cada correção, com busca e filtros.</p>
       <details class="case-more" id="f5-megateste">
-        <summary>Mega teste: 100 conversas por rodada, 17 rodadas</summary>
-<p>Cada rodada tem 100 conversas com 10 personas (perfis sintéticos e perfis anonimizados): uma IA-cliente conversa contra o agente real, 10 juízes LLM avaliam e um consolidador automático junta o resultado. O portão de produção é ≥95% e 0 falhas críticas.</p>
-<p>Nota dos juízes, rodadas 1 a 17, de 18/11/2026 a 23/11/2026:</p>
-        <p><code class="case-stack">44 → 70 → 85 → 88 → 94 → 93 → 95 → 93 → 97 → 96 → 94 → 98 → 96 → 99 → 99 → 98 → 97</code></p>
-<p>Custo de IA: cerca de US$ 0,40 por rodada, cerca de US$ 6,50 somando todas. São 172 correções catalogadas, cada uma com reteste.</p>
-<p>Qualidade: mais de 6.000 testes automatizados e um simulador de 180 dias de jornada (15 cenários, 0 violações).</p>
-        <h3>Categorias de defeito e a resposta estrutural</h3>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Categorias de defeito e resposta estrutural">
+        <summary>Bateria de testes: 100 conversas por rodada, 83 rodadas (até 11/12/2026)</summary>
+<p>Até 11/12/2026 a bateria chegou à rodada 83. O portão de produção (duas rodadas aptas seguidas no mesmo código, com no máximo 1 crítica somada) ainda não foi cumprido: a r81 e a r82 somaram 2 críticas, a r83 teve 3, e a r84 espera recarga de crédito da API. Por decisão do operador, o agente entrou em piloto com clientes reais em 02/12/2026, mesmo sem o portão formalmente cumprido.</p>
+        <div class="case-metrics">
+          <div><strong>100</strong><span>melhor nota dos juízes, com 0 críticas (r37 e r47)</span></div>
+          <div><strong>215</strong><span>de 264 correções catalogadas aprovadas no reteste (as demais reabertas, em andamento ou pendentes)</span></div>
+          <div><strong>~US$ 15</strong><span>de DeepSeek no projeto até 26/11 (estimativa)</span></div>
+        </div>
+        <h3>Como a bateria foi construída</h3>
+        <ul>
+          <li>10 personas sintéticas derivadas de um conjunto público de personas brasileiras (CC BY 4.0), sem dado de cliente real, e 100 testes por rodada (10 personas × 10 testes), cada um citando o minuto da reunião de requisitos que justifica a regra.</li>
+          <li>Cada teste lê o que ficou gravado no banco (ficha, jornada, envios com motivo, auditoria, faturas) em vez de confiar no que a IA disse.</li>
+          <li>Dois placares: um consolidador automático, mais estrito, e 10 juízes LLM independentes que dão a nota e classificam as falhas em críticas, altas e médias.</li>
+          <li>Relógio virtual com os dias da semana deslocados a cada rodada: a r16 repetiu os mesmos testes em outros dias e achou 2 falhas altas reais que duas rodadas iguais não acharam.</li>
+        </ul>
+        <h3>Camadas de verificação criadas pelo que a bateria achou</h3>
+        <ul>
+          <li>Texto fixo no lugar do modelo nos pontos de risco: cobrança, golpe, flerte, passo a passo de ativação, fatura por template.</li>
+          <li>Verificador de afirmações: um segundo passe do DeepSeek lista as afirmações e cita o trecho exato da fonte; o código confere a citação. Sem trecho, a frase sai e entra um texto honesto fixo; falha ou tempo esgotado fecham. Cerca de US$ 0,0003 por resposta.</li>
+          <li>O modelo nunca registra opt-out: só regra determinística registra.</li>
+        </ul>
+        <h3>Rodadas</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Rodadas da bateria">
           <table>
-            <thead><tr><th scope="col">Defeito</th><th scope="col">Resposta estrutural</th></tr></thead>
+            <thead><tr><th scope="col">Fase</th><th scope="col">Nota dos juízes</th><th scope="col">Críticas</th><th scope="col">Marco</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Fato sem fonte (canal ou esporte errado)</th><td>Texto fixo, guardrail e resposta só com fonte da ferramenta.</td></tr>
-            <tr><th scope="row">Confirmação sem base (“já corrigi”, portabilidade dada como feita)</th><td>Só confirma com relato real do cliente.</td></tr>
-            <tr><th scope="row">Fatura estimada tratada como real</th><td>Resposta por template.</td></tr>
-            <tr><th scope="row">Pedido de parar mal lido</th><td>Regras determinísticas e, na dúvida, o agente pergunta o que parar.</td></tr>
-            <tr><th scope="row">Estilo (formal sem tratamento, jargão, emoji)</th><td>Variante formal em todo texto.</td></tr>
-            <tr><th scope="row">Guardrail em laço</th><td>Salva o que presta do rascunho, frase a frase.</td></tr>
-            <tr><th scope="row">Saída suja do modelo</th><td>Limpeza da saída.</td></tr>
+            <tr><th scope="row">Primeiras (18/11), r1 a r6</th><td>consolidador 44 → 89 (juízes 94 na r5)</td><td>—</td><td>Correções por grupo de problema</td></tr>
+            <tr><th scope="row">Portão novo e relógio fixo (19 a 23/11), r7 a r17</th><td>93 – 99</td><td>0 – 4</td><td>r14 e r15: 99 e 0 críticas; r16 (outros dias) achou 2 falhas altas</td></tr>
+            <tr><th scope="row">Ciclo de 24/11, r19 a r34</th><td>87 – 99</td><td>0 – 4</td><td>r24 e r25 aptas com código diferente; portão passou a exigir duas seguidas no mesmo código</td></tr>
+            <tr><th scope="row">Verificador de afirmações (25/11), r35 a r42</th><td>93 – 100</td><td>0 – 3</td><td>r37: 100 e 0 críticas</td></tr>
+            <tr><th scope="row">r43 a r83 (25/11 a 11/12)</th><td>97 – 100</td><td>0 – 3</td><td>r47: 100 e 0 críticas; r49 99/2, r50 97/2, r51 99/3, r52 99/1; portão não cumprido</td></tr>
             </tbody>
           </table>
         </div>
-        <h3>Achados de engenharia</h3>
+        <h3>Custo versus ganho</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Custo versus ganho da bateria">
+          <table>
+            <thead><tr><th scope="col">Medida</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Custo de DeepSeek por rodada de 100 testes</th><td>~US$ 0,21 (r1)</td><td>~US$ 0,45, com o verificador (~US$ 0,0003 por resposta)</td></tr>
+            <tr><th scope="row">Nota dos juízes</th><td>44 de 100 (r1, 18/11)</td><td>100 e 0 críticas (r37, r47)</td></tr>
+            <tr><th scope="row">Conversas passadas a humano</th><td>Ainda aconteciam na r1</td><td>0 a partir da r2 (100% autônoma por decisão de 18/11)</td></tr>
+            <tr><th scope="row">Correções catalogadas</th><td>21 (18/11)</td><td>264 catalogadas, 215 aprovadas no reteste (11/12)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>O que faria diferente</h3>
         <ul>
-        <li>O feriado real do dia seguinte adiava todas as mensagens do sandbox. O calendário passou a ser avaliado no relógio virtual do cliente.</li>
-        <li>A semana era contada na data gravada, não na virtual, e deixava sair 6 mensagens numa semana de teto 5.</li>
-        <li>“Tá caro, não? Tô pensando em cancelar” era lido como negação. Agora a negação só vale dentro da frase.</li>
-        <li>A bateria rodada à noite gerava defeito falso. Com o relógio virtual fixo, ela roda a qualquer hora.</li>
+          <li>Lista de frases não cobre variante: a promessa de parar de incomodar voltou com outras palavras depois de corrigida por lista. Onde o risco é alto, texto fixo e leitura por significado.</li>
+          <li>O portão deve olhar as críticas, não a nota crua: o consolidador e os juízes divergem.</li>
+          <li>Saldo de IA é limite de projeto: planejar recarga e piso (a bateria para abaixo de US$ 2).</li>
+          <li>A cauda se esgota por classe, não por caso: da r43 em diante, cada rodada trouxe uma classe nova e mais estreita (objeto, prazo, exclusividade, qualificador).</li>
         </ul>
       </details>
-      <h3>Tecnologias</h3>
-<p class="case-stack">Python (FastAPI), DeepSeek, Blip, WhatsApp, pytest, Vitest, juízes LLM (avaliação automática) e Claude Code com agentes paralelos (orquestração de desenvolvimento).</p>
+      </section>
+
+      <section class="case-block" id="f5-caso-api" aria-labelledby="f5-api-t">
+      <h2 id="f5-api-t">API de vendas sobre um portal sem API</h2>
+<p class="case-lead">O portal Salesforce da operadora não tem API pública, e o chatbot da Blip precisava vender por HTTP. Construí uma API em FastAPI que não reimplementa nada: enfileira cada operação cara como job e chama o robô que já existia e já era testado.</p>
+      <div class="case-metrics">
+        <div><strong>93</strong><span>rotas HTTP, contadas no código em 26/11/2026</span></div>
+        <div><strong>~4.200</strong><span>funções de teste: ~2.239 na API e ~1.997 na automação</span></div>
+        <div><strong>1</strong><span>Chrome por vez, compartilhado por todos os canais</span></div>
+      </div>
+      <h3>Arquitetura</h3>
+      <ul>
+        <li>Duas listas de chaves de API, externa e interna: um vazamento de um lado não abre o outro.</li>
+        <li>Fila de jobs com um worker, prioridade e single-flight por CPF; um lock (flock) compartilhado com os outros canais garante um Chrome por vez. Sem limite por consumidor, só uma válvula de memória: a única concorrência real é o navegador.</li>
+        <li>Índice próprio de propostas, alimentado só pelos jobs, sem raspador periódico: um segundo laço dobraria a pressão sobre o único Chrome.</li>
+      </ul>
+      <h3>Automações</h3>
+      <ul>
+        <li>Robô de pré-análise e cadastro completo (pessoa física e, desde 29/10, jurídica): Selenium com listas redundantes de seletores XPath, tratamento dos modais do portal e espera por spinner.</li>
+        <li>Histórico de propostas lido pelo JSON interno do portal (Lightning) em vez de raspar a tabela, aceitando o formato antigo e o novo e falhando alto se a exibição tem total e nada casa: leitura vazia nunca é silenciosa.</li>
+        <li>Conferência de e-mail antes do cadastro (malformado, domínio digitado errado, e-mail de outro CPF), num módulo único usado pela API, pelo agente de WhatsApp e pelo robô.</li>
+      </ul>
+      <h3>O que quebrou e como resolvi</h3>
+      <ul>
+        <li>Histórico cego (15 a 19/10): o portal renomeou campos do JSON e o leitor devolvia lista vazia sem erro, por 4 dias. Agora aceita os dois formatos, falha alto, alerta depois de 6 leituras vazias seguidas, e o acumulado foi reprocessado sem avisar clientes.</li>
+        <li>Senha do login principal vencida (03 e 04/10): 219 verificações morreram em 36 conversas, 31 horas sem cadastro. Solução: login reserva com troca automática.</li>
+        <li>Job perdido depois de reinício: um laço de 10.716 consultas em 48 h. A API passou a responder “refazer pedido”, e um disjuntor corta depois de 8 consultas do mesmo job e avisa o operador uma vez.</li>
+      </ul>
+      </section>
+
+      <section class="case-block" id="f5-caso-blip" aria-labelledby="f5-blip-t">
+      <h2 id="f5-blip-t">Chatbot na Blip: 299 blocos com guardas</h2>
+<p class="case-lead">O chatbot de vendas de TV por assinatura, construído no Builder da Blip. A regra do desenho: a IA nunca decide preço, elegibilidade ou prazo. Isso é código determinístico no servidor.</p>
+      <div class="case-metrics">
+        <div><strong>299</strong><span>blocos em 8 grupos, documentados a partir do próprio fluxo</span></div>
+        <div><strong>~100</strong><span>regras no validador, cada uma com prova de mutação</span></div>
+        <div><strong>87</strong><span>scripts de mudança idempotentes no repositório (11/12/2026)</span></div>
+      </div>
+      <h3>Como o fluxo funciona</h3>
+      <ul>
+        <li>Janela de juntar mensagens calculada pela API, porque o Builder só aceita prazo em minutos: 4 s quando a última fala é pergunta conhecida, 8 s para cumprimento, 15 s no padrão. O corte saiu de 4.078 mensagens reais.</li>
+        <li>Tabela de objeções (resposta fixa) primeiro e IA com os fatos do catálogo como reserva; a resposta vai num balão próprio e o bot volta à pergunta. A IA nunca transfere sozinha.</li>
+      </ul>
+      <h3>Validador e publicação</h3>
+      <ul>
+        <li>Cada classe de defeito já vista vira regra no validador com prova de mutação: o teste quebra o fluxo de propósito e confirma que a regra reprova.</li>
+      </ul>
+      <h3>O que quebrou e como resolvi</h3>
+      <ul>
+        <li>Contato mudo para sempre (31/10 a 03/11): o script de intenção custava cerca de 115 instruções por linha, acima do limite da Blip. Custo fixo por linha e filtro barato; conferido com saídas iguais em 17.604 e 32.414 falas reais e geradas.</li>
+        <li>Mídia enviada numa espera sem pergunta deixou dois clientes 41 h e 22 h sem resposta. Bloco de mídia e uma regra nova no validador.</li>
+        <li>Fluxo publicado diferente do rascunho (178 de 199 blocos diferiam): conferência explícita antes de declarar “no ar”.</li>
+      </ul>
+      </section>
+
+      <section class="case-block" id="f5-caso-painel" aria-labelledby="f5-painel-t">
+      <h2 id="f5-painel-t">Painel de operação</h2>
+<p class="case-lead">O painel que a equipe usa para acompanhar vendas, conversas e o agente de pós-venda. Somente leitura para dados de venda; toda ação de conversa é auditada com o nome do atendente.</p>
+      <div class="case-metrics">
+        <div><strong>~18 mil</strong><span>linhas entre Python e JavaScript</span></div>
+        <div><strong>~318</strong><span>funções de teste no back-end, mais 33 arquivos de teste de front</span></div>
+        <div><strong>360–1280 px</strong><span>responsividade conferida em claro e escuro (Playwright)</span></div>
+      </div>
+      <h3>Como foi construído</h3>
+      <ul>
+        <li>Back-end em FastAPI com HTTP Basic e identificação do atendente nas telas de conversa.</li>
+        <li>Front-end em React 18 sem etapa de build e sem CDN (arquivos locais), CSS com tokens, tema claro e escuro, rotas por hash, SSE para conversas em tempo real e gráficos próprios.</li>
+        <li>O navegador nunca fala com serviços externos: tudo passa por rotas do próprio painel, com lista de permissão fechada e ids validados como UUID. Segredos ficam no servidor, nunca em resposta, log ou auditoria.</li>
+      </ul>
+      <p>Áreas: Vendas (leads e funil, conversas do chatbot sincronizadas com o Blip Desk), Pós-venda (indicadores, sandbox com relógio virtual, correções, conversas e números) e Técnico (API, documentação lida do código, logs mascarados na origem e números do agente).</p>
+      <h3>Otimizações</h3>
+      <ul>
+        <li>Funil estático lido do portal, com conferência contínua contra os portais a cada 10 minutos: 0 divergências em 1.960 itens.</li>
+      </ul>
+      <h3>Otimização do painel: antes e depois</h3>
+      <p>Medido em 15/10/2026 no servidor de produção (15:44 às 16:05, commit 4524c3e).</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Otimização do painel: antes e depois">
+        <table>
+          <thead><tr><th>Medida</th><th>Antes</th><th>Depois</th></tr></thead>
+          <tbody>
+            <tr><td>Abrir o painel (1ª chamada)</td><td>73,7 s</td><td class="after">0,08 s</td></tr>
+            <tr><td>Atualização sem mudança</td><td>4,6 s · 1,0 MB</td><td class="after">0,01 s · 0 bytes (304)</td></tr>
+            <tr><td>Primeira tela após reiniciar</td><td>25–74 s</td><td class="after">5,6 s</td></tr>
+            <tr><td>Painel fora do ar no reinício</td><td>95 s</td><td class="after">1 s</td></tr>
+            <tr><td>Memória</td><td>268 MB + 410 MB de swap</td><td class="after">264 MB, sem swap</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section class="case-block" id="f5-caso-numeros" aria-labelledby="f5-num-t">
+      <h2 id="f5-num-t">Celulares Android em servidor para os números de WhatsApp</h2>
+<p class="case-lead">O WhatsApp exige um aparelho principal com o app oficial, e a operação de vendas mantinha cerca de 7 celulares físicos na tomada. A decisão (13/11 e 23/11) foi rodar o aparelho principal num Android em contêiner no servidor, um por número.</p>
+      <div class="case-metrics">
+        <div><strong>20 s</strong><span>boot do Android 13, com 1,1 GB de RAM</span></div>
+        <div><strong>2</strong><span>celulares num servidor de 8 GB (2.560 MB cada); o 3º é recusado pela checagem de capacidade</span></div>
+        <div><strong>0</strong><span>SMS gastos nas tentativas de cadastro que falharam</span></div>
+      </div>
+      <h3>Desenho</h3>
+      <ul>
+        <li>Redroid: Android 13 em contêiner Docker, um por número, imagem fixada por digest e volume próprio.</li>
+        <li>Um IP residencial brasileiro fixo por número, o mesmo no registro, no celular e no Baileys.</li>
+        <li>Kill-switch em 3 camadas (redirecionamento, filtro de saída do sidecar e regra do host): se o proxy cair, o celular fica sem internet e nunca sai pelo IP do servidor. Provado no caminho do proxy, no sidecar e no Android.</li>
+      </ul>
+      <h3>Agente de cadastro, acionado pelo painel</h3>
+<p>O operador cola o telefone no painel e um agente conduz o celular por ADB: pede o código por SMS e abre uma caixa para digitar. Python puro, só no loopback, alcançado por túnel SSH restrito.</p>
+      <ul>
+        <li>Um detector de telas lê o dump do uiautomator por resource-id e por texto (português e inglês). Cada ação lê a tela, confere o estado e age uma vez. Nada roda em laço.</li>
+        <li>Trava dura de SMS: no máximo 2 pedidos por número a cada 24 h, registrada antes do toque. Tela desconhecida mostra a tela ao vivo e liga o controle manual.</li>
+      </ul>
+      <h3>O primeiro cadastro real achou 5 defeitos que os dublês não previam</h3>
+      <ul>
+        <li>Abertura do app: o comando de abertura não abria o app no Redroid; passou a abrir a atividade resolvida diretamente.</li>
+        <li>Tipo de aparelho: o app tratou o aparelho como tablet e mostrou a tela de aparelho adicional; o caminho de registrar nova conta virou automático no agente, sem gastar SMS.</li>
+        <li>DNS: o Android não resolvia nomes, por três causas juntas (porta em conflito com o mDNS do Android, consultas recusadas da sub-rede do número e DNS em texto sem resposta pelo proxy). Porta 5300, sub-rede liberada e upstream por DNS sobre TLS.</li>
+        <li>Entrada: as telas de cadastro não aceitavam os eventos de entrada enviados pelo adb; um pequeno daemon em C no host passou a fornecer um dispositivo de entrada por número, comandado por FIFO.</li>
+        <li>Fluxo: o fluxo de cadastro era diferente do esperado pelo agente, e o detector de telas aprendeu os passos novos.</li>
+      </ul>
+<p>O celular 1 foi registrado em 26/11/2026 (à mão, gravado passo a passo em 35 ações, sem código nem senha no log). O celular 2 foi registrado e está no ar desde 03/12/2026.</p>
+      <h3>Falha de fornecedor</h3>
+<p>O servidor gratuito anterior não tinha capacidade, o upgrade ficou parado por mais de 48 horas e a porta 22 foi bloqueada. Em 25/11 troquei para a Hetzner; o console dizia que o ARM estava esgotado, mas um script tentando pela API a cada 5 minutos conseguiu a máquina na primeira tentativa. O pacote de 12 GB coube em 8 GB.</p>
+      <h3>Riscos e limitações</h3>
+      <ul>
+        <li>Sem verificação em duas etapas (decisão do operador em 26/11), quem tiver acesso ao SMS de um número temporário pode retomar a conta: o temporário é tratado como descartável e migra cedo para o número efetivo.</li>
+        <li>O Baileys é um cliente não oficial, e tudo roda num servidor único. A LGPD é tratada com disco e backups cifrados.</li>
+      </ul>
+      </ul>
       </section>
 
       <section class="case-block" id="f5-caso-conducao" aria-labelledby="f5-cond-t">
       <h2 id="f5-cond-t">Como o trabalho foi conduzido</h2>
       <ul>
         <li><span><strong>Orquestração de desenvolvimento com IA.</strong></span> <span>Uma sessão coordenadora planeja, integra e reporta; agentes paralelos (modelos diferentes para planejar e para desenvolver) executam em worktrees separados, com merge em ondas.</span></li>
-        <li><span><strong>Estado em arquivo.</strong></span> <span>O estado do trabalho fica sempre em arquivo, para retomar após queda ou limite.</span></li>
         <li><span><strong>Causa raiz, não remendo.</strong></span> <span>Toda correção vale para a classe do defeito, com um teste que trava a classe.</span></li>
-        <li><span><strong>Produção protegida.</strong></span> <span>Mudanças ficam em rascunho até a aprovação, e nada é anunciado ao cliente antes de estar no ar.</span></li>
-        <li><span><strong>Transparência.</strong></span> <span>Documento de decisões, deck de status, aba de correções no painel e um estudo de caso vivo, revisado inteiro a cada novidade.</span></li>
+        <li><span><strong>Registro de decisões datado.</strong></span> <span>267 entradas de 25/08 a 26/11/2026, cada uma com a instrução, antes e depois, motivo e efeitos. Nasceu de 77 correções empilhadas e de uma frase aprovada que classificou 69 leads errado.</span></li>
       </ul>
+      <h3>Tecnologias</h3>
+      <p class="case-stack">Python 3.12 (FastAPI, Pydantic, httpx), pytest com provas de mutação, Selenium e ChromeDriver, JSON do Salesforce Lightning, Blip (Builder, API de comandos, Desk), JavaScript, React 18 sem etapa de build, SSE, Playwright, Node.js, DeepSeek, juízes LLM, OCR com dupla leitura, MCP, SQLite, webhooks HMAC-SHA256, Redroid (Android 13), Docker, ADB e uiautomator, redsocks, unbound com DNS sobre TLS, C, Baileys, API da Hetzner Cloud, nginx, systemd, Linux e Claude Code com agentes paralelos (orquestração de desenvolvimento).</p>
       <h3>Lições</h3>
       <ul>
         <li>Decisão substituída é trocada no lugar, nunca empilhada.</li>
         <li>Regra no código, com teste, vale mais que instrução no prompt.</li>
-        <li>Onde o risco é alto, texto fixo no lugar do modelo.</li>
-        <li>Juiz LLM tem variância: o portão olha falhas críticas em mais de uma rodada e com cenário variado. Duas rodadas iguais deram 99; a mesma bateria em outros dias da semana achou 2 críticas.</li>
-        <li>Documentação de fornecedor não substitui o teste.</li>
+        <li>A primeira execução com o app de verdade vale mais que qualquer dublê: o primeiro cadastro real achou 5 defeitos que 97 testes não previam.</li>
+        <li>Rede funcionando não prova nome resolvendo: o kill-switch estava certo e escondia o DNS quebrado.</li>
+        <li>Leitura vazia nunca pode ser silenciosa: 4 dias de histórico vazio travaram o funil sem erro.</li>
       </ul>
       </section>
     </div>

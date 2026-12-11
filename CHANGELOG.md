@@ -2,6 +2,29 @@
 
 ## [Não publicado] - 1.1.0
 
+### Freelancer desde setembro de 2026 (11/12/2026)
+- Experiência "Desenvolvedor Freelancer · Autônomo": início "Jun 2026" virou "Set 2026" (EN: "Sep 2026"); CVs (cv.html, cv.en.html e PDFs) regerados.
+
+### Chatbot da Blip: contagem de scripts corrigida (11/12/2026)
+- "162 scripts de mudança idempotentes" (estudo da F5 e desafio técnico do início, PT/EN) virou "87 scripts de mudança idempotentes no repositório (11/12/2026)"; o 162 não se reproduz mais na contagem do repositório.
+
+### Augustus AI como projeto pessoal, experiência como freelancer (11/12/2026)
+- Experiência "Engenheiro de Software · Augustus AI Solutions (em estruturação)" virou "Desenvolvedor Freelancer · Autônomo" (EN: "Freelance Developer · Self-employed") com os clientes Raízes & Escamas e Monobloco; "Agora", nota da seção, "Sobre mim" e AugustusApp ("Projeto pessoal") sem a Augustus como empresa; JSON-LD sem `worksFor` Augustus. CVs (cv.html, cv.en.html e PDFs) regerados com o mesmo texto.
+
+### Estudo de caso da F5 enxugado e números atualizados (11/12/2026)
+- Estudo da F5 (PT/EN) de ~8.400 para ~3.700 palavras: resumo no topo (problema, papel, resultados); removidos o estudo anterior completo (23/10), o bloco de regras de otimização, a tabela de áreas do painel (virou uma frase) e as linhas de "Tecnologias" por seção (uma só, deduplicada, em "Como o trabalho foi conduzido"). Listas de decisões, automações, "o que quebrou" e lições reduzidas.
+- A tabela "Otimização do painel: antes e depois" (73,7 s → 0,08 s) foi para "Painel de operação"; o link "Ver a medição" do início aponta para `#f5-caso-painel`.
+- Celulares Android: removidos detalhes que liam como evasão de detecção (aquecimento, ritmo humano, falsificação de build); celular 2 no ar desde 03/12/2026.
+- Pós-venda: "Mega teste" e "Bateria até a rodada 50" viraram um bloco só (`#f5-megateste`): 83 rodadas até 11/12/2026, portão ainda não cumprido, piloto com clientes reais desde 02/12/2026.
+- Números: 17 → 83 rodadas; 6.000+ → ~4.700 funções de teste em 337 arquivos (11/12/2026); 172/221 correções → 264 catalogadas, 215 aprovadas no reteste; 320+ → 478 testes na plataforma de atendimento (contagem estática, 06/11/2026). Aplicado também no início (PT/EN) e nas metatags.
+
+### Estudo de caso da F5 ampliado com o dossiê de 26/11/2026 (11/12/2026)
+- Quatro seções novas no estudo da F5 (PT/EN), com links na navegação do caso: API de vendas sobre um portal sem API (93 rotas, um Chrome por vez, incidentes), Chatbot na Blip (299 blocos, validador com prova de mutação, 162 scripts idempotentes), Painel de operação (construção, áreas e otimizações, sem capturas de tela) e Celulares Android em servidor (Redroid, IP residencial fixo, kill-switch, agente de cadastro, os 5 defeitos do primeiro cadastro real).
+- Pós-venda: novo bloco fechado "Bateria de testes até a rodada 50" (método, camadas de verificação, tabela r1 a r50, custo de IA versus ganho, lições). O bloco das 17 rodadas e os números antigos (6.000+, 320+, 172) foram mantidos.
+- Condução: registro de decisões (267 entradas), um dono por fato, bloco fechado de regras de otimização por sistema e quatro lições novas.
+- Início: item novo em "Ver detalhes" da experiência F5, uma frase a mais em "O que eu fiz" e três desafios técnicos novos.
+- Operadora e fornecedores de proxy e chip sem nome; custos só de IA. Nenhum item de stack ou competência foi alterado.
+
 ### Métricas da F5 atualizadas (30/11/2026)
 - Cadastros que viram proposta: de ~89% para **93%** em novembro (410 de 443 tentativas, 13 a 30/11; 95% na última semana), medido pela auditoria diária do robô.
 - Nova métrica de vendas do chatbot (14/10 a 21/11): 112 vendas (86 instaladas), mediana de 2 por dia e 18 por semana, ticket médio de R$ 134/mês na mensalidade cheia, ~R$ 15 mil de recorrência mensal e 13,3% de conversão.
