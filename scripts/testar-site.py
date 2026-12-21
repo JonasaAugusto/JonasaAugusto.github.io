@@ -145,6 +145,16 @@ for p in ("whatsapp-lite/index.html", "en/whatsapp-lite/index.html"):
 for p, alvo in (("index.html", "whatsapp-lite/"), ("en/index.html", "whatsapp-lite/")):
     checa(re.search(r'<a class="pcard-go" href="' + re.escape(alvo) + r'" target="_blank" rel="noopener"', ler(p)) is not None,
           f"[{p}] card do WhatsApp Lite abre a página de download em nova aba")
+    # Projetos: WhatsApp Lite no lugar da F5 (a F5 fica na Experiência e em casos/f5/)
+    proj = re.search(r'<section id="projetos".*?</section>', ler(p), re.S).group(0)
+    checa(re.search(r'<article id="proj-wpplite" class="proj"', proj) is not None, f"[{p}] Projetos tem o artigo do WhatsApp Lite")
+    checa(re.search(r'<a class="btn sm" href="' + re.escape(alvo) + r'"><span[^>]*>[^<]*</span><svg class="arrow" aria-hidden="true"><use href="#i-right"/>', proj) is not None,
+          f"[{p}] artigo do WhatsApp Lite abre a página de download na mesma aba, como o 'Estudo de caso' dos outros")
+    checa(re.search(r'<a class="pcard-code" href="#proj-wpplite">', ler(p)) is not None,
+          f"[{p}] card do WhatsApp Lite em destaque leva ao artigo em Projetos")
+    art = re.search(r'<article id="proj-wpplite".*?</article>', proj, re.S).group(0)
+    checa(not re.search(r"resposta a áudio|replying to an audio", art), f"[{p}] bug do desfoque descrito como resposta que É áudio/figurinha/mídia")
+    checa('id="proj-f5"' not in ler(p) and '#proj-f5' not in ler(p), f"[{p}] sem artigo nem link para #proj-f5")
 site = ler("index.html") + ler("en/index.html")
 checa(not re.search(r"\bCEO\b|vibe coding", site), "site sem 'CEO' nem 'vibe coding'")
 sys.exit(1 if falhas else 0)

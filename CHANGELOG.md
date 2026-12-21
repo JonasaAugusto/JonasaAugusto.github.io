@@ -2,6 +2,12 @@
 
 ## [Não publicado] - 1.1.0
 
+### Projetos: WhatsApp Lite no lugar da F5 Tecnologia (21/12/2026)
+- Seção Projetos: o artigo da F5 (`#proj-f5`) saiu e o do WhatsApp Lite (`#proj-wpplite`) entrou na mesma posição, depois do Orchestrator, no mesmo padrão: "Baixar para Windows" (página de download na mesma aba, com a seta, como o "Estudo de caso" dos outros artigos) e "Código no GitHub"; a versão (1.3.1) fica só no Resultado, não no subtítulo; Problema e Resultado à vista (219 MB contra ~5 MB em disco, RAM em segundo plano medida na 1.2, com uma conta, em 11/12/2026, 34 testes em Rust); em Ver detalhes, o que fiz, o que quebrou (RAM da 1.1; nome do contato citado quando a resposta era áudio, figurinha ou mídia sem legenda, como no commit b73535e do wppcleanoptmized), o que faria diferente e a limitação (sem certificado de empresa, aviso do SmartScreen e falso positivo de antivírus; RAM com a janela em uso; só Windows 10 e 11).
+- "Em destaque": o card da F5 saiu; o card do WhatsApp Lite continua em primeiro, com o id `dest-wpplite` (o `proj-wpplite` agora é do artigo) e um terceiro link, "Detalhes", que leva ao artigo. Nota da seção voltou a "Três projetos".
+- A F5 continua na Experiência, no topo e no estudo de caso (`casos/f5/`); nenhum outro link apontava para `#proj-f5`.
+- `testar-site.py`: artigo do WhatsApp Lite em Projetos, botão na mesma aba, link "Detalhes" do card, descrição do bug do desfoque e nenhum `#proj-f5` no início (PT/EN).
+
 ### WhatsApp Lite: página de download e card em destaque (21/12/2026)
 - Página nova `/whatsapp-lite/` (EN: `/en/whatsapp-lite/`), gerada de `src/whatsapp-lite.html`: botão "Baixar para Windows" no link fixo do último instalador (`releases/latest/download/WhatsApp-Lite-Setup.exe`), versão e data lidas da API pública do GitHub ao abrir (texto fixo 1.3.1 se a API falhar ou limitar), régua em escala do espaço em disco (~5 MB contra 219 MB do oficial, medido em 11/12/2026), recursos, passos de instalação com o aviso do SmartScreen e do antivírus (falso positivo do Kaspersky), requisitos e aviso de não afiliação. CSS próprio só nesta página; favicon e og:image do app em `assets/img/whatsapp-lite/`.
 - "Em destaque": WhatsApp Lite como primeiro card, com imagem; o card abre a página de download em nova aba e "Ver o código" leva ao repositório. Nota da seção: "Três projetos" virou "Quatro projetos".

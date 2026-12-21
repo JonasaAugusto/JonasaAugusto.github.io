@@ -153,17 +153,17 @@
     <section id="destaques" class="section wrap" aria-labelledby="dest-t">
       <div class="grid sec-head" data-reveal>
         <h2 class="sec-title" id="dest-t">Highlights</h2>
-        <p class="sec-note">Four projects, each with its result and the evidence behind it.</p>
+        <p class="sec-note">Three projects, each with its result and the evidence behind it.</p>
       </div>
       <ul class="pcards" data-reveal>
         <li>
-          <div class="pcard pcard-wl" id="proj-wpplite">
+          <div class="pcard pcard-wl" id="dest-wpplite">
             <h3>WhatsApp Lite</h3>
             <img class="pcard-img" src="../assets/img/whatsapp-lite/banner-800.webp" width="800" height="420" loading="lazy" decoding="async" alt="WhatsApp Lite 1.3 banner: multiple WhatsApp accounts in a lightweight app">
             <div class="pcard-body">
               <p>I rebuilt from scratch a ~5 MB app for Windows PCs, with the official WhatsApp Web inside: multiple accounts, privacy blur and password lock.</p>
               <p class="pcard-proof">~5 MB app against 219 MB for the official one · 34 tests in Rust · free and ad-free</p>
-              <p class="pcard-links"><a class="pcard-go" href="whatsapp-lite/" target="_blank" rel="noopener"><span>Download for Windows</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(opens in a new tab)</span></a><a class="pcard-code" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>See the code</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(opens in a new tab)</span></a></p>
+              <p class="pcard-links"><a class="pcard-go" href="whatsapp-lite/" target="_blank" rel="noopener"><span>Download for Windows</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(opens in a new tab)</span></a><a class="pcard-code" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>See the code</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(opens in a new tab)</span></a><a class="pcard-code" href="#proj-wpplite"><span>Details</span></a></p>
             </div>
             <span class="pcard-meta">Rust · Tauri 2 · WebView2</span>
           </div>
@@ -186,16 +186,6 @@
               <p class="pcard-proof">On PyPI (v1.5.1) · 595 tests in CI · Linux, macOS and Windows</p>
             </div>
             <span class="pcard-meta">Python · SQLite · pytest</span>
-          </a>
-        </li>
-        <li>
-          <a class="pcard" href="#proj-f5">
-            <h3>F5 Tecnologia</h3>
-            <div class="pcard-body">
-              <p>Three fronts of WhatsApp agents: pay-TV sales, electricity-bill discount and after-sales. In my current internship.</p>
-              <p class="pcard-proof">Dashboard from 73.7 s to 0.08 s · registrations from 43% to 93% · 112 sales in just over a month · after-sales judged from 44 to up to 99 out of 100 over 83 rounds</p>
-            </div>
-            <span class="pcard-meta">Python · FastAPI · pytest</span>
           </a>
         </li>
       </ul>
@@ -358,27 +348,28 @@
         </details>
       </article>
 
-      <article id="proj-f5" class="proj" aria-labelledby="f5-h" data-reveal>
+      <article id="proj-wpplite" class="proj" aria-labelledby="wl-h" data-reveal>
         <header class="proj-head">
           <div>
-            <h3 class="proj-title" id="f5-h">F5 Tecnologia</h3>
-            <p class="proj-sub">Current internship since May 2026 · company code and data, no public repository</p>
+            <h3 class="proj-title" id="wl-h">WhatsApp Lite</h3>
+            <p class="proj-sub">Personal open-source project · app for Windows PCs</p>
           </div>
           <div class="proj-links">
-            <a class="btn sm" href="cases/f5/"><span>Case study</span><svg class="arrow" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="btn sm" href="whatsapp-lite/"><span>Download for Windows</span><svg class="arrow" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="btn sm ghost" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>Code on GitHub</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(opens in a new tab)</span></a>
           </div>
         </header>
         <dl class="proj-dl">
-          <div class="k1"><dt>Problem</dt><dd>Free-form AI service was unpredictable and hard to audit. The automated registration stopped for many customers: the share of registrations that became a proposal was 43% and dropped to 29%. The after-sales dashboard took 73.7 s on the first call and showed diverging data.</dd></div>
-          <div class="k5"><dt>Result</dt><dd>Dashboard first call from 73.7 s to 0.08 s (measured in production on 10/15/2026). Registrations that become a proposal, per attempt: 43%, down to 29% in October, 93% in November after the fix (410 of 443). In just over a month (10/14–11/21/2026), the chatbot closed 112 sales (86 installed): median of 2 per day and 18 per week, average ticket of R$ 134/month at the full price (after the discount months), about R$ 15,000 in monthly recurring revenue, and 13.3% conversion. 0 discrepancies across 1,960 items checked against the portals every 10 minutes. After-sales agent rebuilt in November: LLM-judge score from 44 to up to 99 out of 100 over 83 rounds of 100 conversations, with about 4,700 automated tests. 478 automated tests on the service platform.</dd></div>
+          <div class="k1"><dt>Problem</dt><dd>The official WhatsApp for PC takes 219 MB of disk space and, in the background, 746 to 799 MB of RAM. A messenger spends almost all of its time in the background.</dd></div>
+          <div class="k5"><dt>Result</dt><dd>Version 1.3.1 published on GitHub, with an installer for Windows 10 and 11. A ~5 MB app against 219 MB for the official one; in the background, 153 to 255 MB of RAM in use against 746 to 799 MB (measured by me on 1.2, with one account, on 12/11/2026, on Windows 11). 34 tests in Rust in the GitHub Actions CI.</dd></div>
         </dl>
         <details class="more">
           <summary><span>See details</span></summary>
           <dl class="proj-dl rest">
-          <div class="k2"><dt>What I did</dt><dd>WhatsApp agents on a deterministic state machine (the AI only classifies and answers questions, under rules), idempotent partner integrations, OCR with double reading and a tiebreak, and an operations dashboard. In after-sales, I rebuilt the agent with guardrails in code and validated it with 83 rounds of adversarial testing (100 conversations and 10 LLM judges per round). Before touching code, I cross-checked execution logs, the API log and message history. Up to 12/11/2026 the battery reached round 83 (best score 100 with 0 critical failures; the production gate is not met yet, and the agent has been in a pilot with real customers since 12/02/2026), and around the sale I built a 93-route API over the carrier's portal, the guards of a 299-block Blip flow and a server of Android phones for the WhatsApp numbers.</dd></div>
-          <div class="k3"><dt>What broke and how I fixed it</dt><dd>A safety check blocked 44 of 54 registrations because the carrier's screen had changed and the code had not kept up; I fixed how the item is recognized. Off-script answers were slow because of a fixed 15 s wait, not the AI (the model answered in ~1.5 s); it became 4 s for a recognized question, with an 8 s ceiling, and the cutoff came from 4,078 real messages. On the dashboard, the cache expired before the next request and rebuilt everything inside the request; a thread now builds outside it, with ETag and 304.</dd></div>
-          <div class="k4"><dt>What I would do differently</dt><dd>I would audit the integrations against the partners' official documentation before building. The audit done afterwards revealed steps that never ran: document upload, payment method and contact registration.</dd></div>
-          <div class="k6"><dt>Limitation</dt><dd>The median registration time went up slightly: before, half of the runs died early; now almost all go through to the final validation. Dashboard numbers can be up to 60 s stale. The code belongs to the company, so there is no repository to inspect.</dd></div>
+          <div class="k2"><dt>What I did</dt><dd>An app in Tauri 2 and Rust that only loads web.whatsapp.com inside the system's WebView2, instead of shipping its own browser. Multiple accounts, each in its own WebView2 profile (separate cookies, cache and session); privacy blur and presentation mode as CSS on screen; a password lock checked by the app (PBKDF2, 600,000 iterations); themes; Sync; one-click updates. No telemetry. CI (formatting, clippy, tests) and releases run on GitHub Actions.</dd></div>
+          <div class="k3"><dt>What broke and how I fixed it</dt><dd>In version 1.1, the app stayed above 1.1 GB of RAM in the background; in 1.2, a window out of focus for 1 minute switches to WebView2's low memory target, which brought it down to 153 to 255 MB. With the blur on, when the reply was a voice message, a sticker or captionless media, the quoted contact's name still showed: with no bubble text, the quoted block sits outside it, and only the preview was blurred. Now the whole quoted block, its author and the replying-to bar are blurred.</dd></div>
+          <div class="k4"><dt>What I would do differently</dt><dd>I would measure memory with several accounts open before releasing the feature. That cost has not been measured yet.</dd></div>
+          <div class="k6"><dt>Limitation</dt><dd>The installer has no company certificate, so Windows SmartScreen shows a warning and some antivirus programs flag a false positive. With the window in use, the official app still uses less RAM, and in reserved memory the Lite is higher in every situation. Windows 10 and 11, 64-bit only. It is the official WhatsApp Web inside a lightweight app; a personal project, not affiliated with WhatsApp or Meta.</dd></div>
           </dl>
         </details>
       </article>

@@ -153,17 +153,17 @@
     <section id="destaques" class="section wrap" aria-labelledby="dest-t">
       <div class="grid sec-head" data-reveal>
         <h2 class="sec-title" id="dest-t">Em destaque</h2>
-        <p class="sec-note">Quatro projetos, cada um com o resultado e a evidência.</p>
+        <p class="sec-note">Três projetos, cada um com o resultado e a evidência.</p>
       </div>
       <ul class="pcards" data-reveal>
         <li>
-          <div class="pcard pcard-wl" id="proj-wpplite">
+          <div class="pcard pcard-wl" id="dest-wpplite">
             <h3>WhatsApp Lite</h3>
             <img class="pcard-img" src="assets/img/whatsapp-lite/banner-800.webp" width="800" height="420" loading="lazy" decoding="async" alt="Banner do WhatsApp Lite 1.3: várias contas do WhatsApp num app leve">
             <div class="pcard-body">
               <p>Refiz do zero um app de ~5 MB para PC com Windows, com o WhatsApp Web oficial por dentro: várias contas, desfoque de privacidade e bloqueio por senha.</p>
               <p class="pcard-proof">App de ~5 MB contra 219 MB do oficial · 34 testes em Rust · grátis e sem anúncio</p>
-              <p class="pcard-links"><a class="pcard-go" href="whatsapp-lite/" target="_blank" rel="noopener"><span>Baixar para Windows</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(abre em nova aba)</span></a><a class="pcard-code" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>Ver o código</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(abre em nova aba)</span></a></p>
+              <p class="pcard-links"><a class="pcard-go" href="whatsapp-lite/" target="_blank" rel="noopener"><span>Baixar para Windows</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(abre em nova aba)</span></a><a class="pcard-code" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>Ver o código</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(abre em nova aba)</span></a><a class="pcard-code" href="#proj-wpplite"><span>Detalhes</span></a></p>
             </div>
             <span class="pcard-meta">Rust · Tauri 2 · WebView2</span>
           </div>
@@ -186,16 +186,6 @@
               <p class="pcard-proof">No PyPI (v1.5.1) · 595 testes na CI · Linux, macOS e Windows</p>
             </div>
             <span class="pcard-meta">Python · SQLite · pytest</span>
-          </a>
-        </li>
-        <li>
-          <a class="pcard" href="#proj-f5">
-            <h3>F5 Tecnologia</h3>
-            <div class="pcard-body">
-              <p>Três frentes de agentes de WhatsApp: venda de TV por assinatura, desconto na conta de luz e pós-venda. No estágio atual.</p>
-              <p class="pcard-proof">Painel de 73,7 s para 0,08 s · cadastros de 43% para 93% · 112 vendas em pouco mais de um mês · pós-venda avaliado de 44 até 99 de 100 em 83 rodadas</p>
-            </div>
-            <span class="pcard-meta">Python · FastAPI · pytest</span>
           </a>
         </li>
       </ul>
@@ -358,27 +348,28 @@
         </details>
       </article>
 
-      <article id="proj-f5" class="proj" aria-labelledby="f5-h" data-reveal>
+      <article id="proj-wpplite" class="proj" aria-labelledby="wl-h" data-reveal>
         <header class="proj-head">
           <div>
-            <h3 class="proj-title" id="f5-h">F5 Tecnologia</h3>
-            <p class="proj-sub">Estágio atual desde maio de 2026 · código e dados da empresa, sem repositório público</p>
+            <h3 class="proj-title" id="wl-h">WhatsApp Lite</h3>
+            <p class="proj-sub">Projeto pessoal open source · app para PC com Windows</p>
           </div>
           <div class="proj-links">
-            <a class="btn sm" href="casos/f5/"><span>Estudo de caso</span><svg class="arrow" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="btn sm" href="whatsapp-lite/"><span>Baixar para Windows</span><svg class="arrow" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="btn sm ghost" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span>Código no GitHub</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh">(abre em nova aba)</span></a>
           </div>
         </header>
         <dl class="proj-dl">
-          <div class="k1"><dt>Problema</dt><dd>Atendimento por IA livre era imprevisível e difícil de auditar. O cadastro automático parava com vários clientes: a taxa de cadastros que viravam proposta estava em 43% e chegou a 29%. O painel de pós-venda levava 73,7 s na primeira chamada e mostrava dados divergentes.</dd></div>
-          <div class="k5"><dt>Resultado</dt><dd>Primeira chamada do painel de 73,7 s para 0,08 s (medido em produção em 15/10/2026). Cadastros que viram proposta, por tentativa: 43%, caiu para 29% em outubro, 93% em novembro, depois da correção (410 de 443). Em pouco mais de um mês (14/10 a 21/11/2026), o chatbot fechou 112 vendas (86 instaladas): mediana de 2 por dia e 18 por semana, ticket médio de R$ 134/mês na mensalidade cheia (depois dos meses de desconto), cerca de R$ 15 mil de receita recorrente por mês e 13,3% de conversão. 0 divergências em 1.960 itens conferidos com os portais a cada 10 minutos. Agente de pós-venda reconstruído em novembro: nota dos juízes LLM de 44 até 99 de 100 em 83 rodadas de 100 conversas, com cerca de 4.700 testes automatizados. 478 testes automatizados na plataforma de atendimento.</dd></div>
+          <div class="k1"><dt>Problema</dt><dd>O WhatsApp oficial para PC ocupa 219 MB em disco e, em segundo plano, de 746 a 799 MB de RAM. Um mensageiro passa quase o tempo todo em segundo plano.</dd></div>
+          <div class="k5"><dt>Resultado</dt><dd>Versão 1.3.1 publicada no GitHub, com instalador para Windows 10 e 11. App de ~5 MB contra 219 MB do oficial; em segundo plano, de 153 a 255 MB de RAM em uso contra 746 a 799 MB (medi na 1.2, com uma conta, em 11/12/2026, no Windows 11). 34 testes em Rust na CI do GitHub Actions.</dd></div>
         </dl>
         <details class="more">
           <summary><span>Ver detalhes</span></summary>
           <dl class="proj-dl rest">
-          <div class="k2"><dt>O que eu fiz</dt><dd>Agentes de WhatsApp com máquina de estados determinística (a IA só classifica e responde dúvidas, sob regras), integrações idempotentes com parceiros, OCR com dupla leitura e desempate e um painel de operação. No pós-venda, reconstruí o agente com guardrails em código e o validei com 83 rodadas de teste adversarial (100 conversas e 10 juízes LLM por rodada). Antes de mexer no código, cruzei logs de execução, log da API e histórico de mensagens. Até 11/12/2026 a bateria chegou à rodada 83 (melhor nota 100 com 0 críticas; o portão de produção ainda não foi cumprido, e o agente está em piloto com clientes reais desde 02/12/2026), e em volta da venda construí uma API de 93 rotas sobre o portal da operadora, as guardas de um fluxo de 299 blocos na Blip e um servidor de celulares Android para os números de WhatsApp.</dd></div>
-          <div class="k3"><dt>O que quebrou e como resolvi</dt><dd>Uma verificação de segurança barrava 44 de 54 cadastros porque a tela da operadora mudou e o código não acompanhou; corrigi o reconhecimento do item. A resposta fora do roteiro demorava por uma espera fixa de 15 s, não pela IA (o modelo respondia em ~1,5 s); passou a 4 s para pergunta reconhecida, com teto de 8 s, e o corte saiu de 4.078 mensagens reais. No painel, o cache vencia antes do pedido e remontava tudo dentro da requisição; uma thread passou a montar fora dela, com ETag e 304.</dd></div>
-          <div class="k4"><dt>O que faria diferente</dt><dd>Auditaria as integrações contra a documentação oficial dos parceiros antes de construir. A auditoria feita depois revelou etapas que nunca rodavam: envio do documento, forma de pagamento e cadastro dos contatos.</dd></div>
-          <div class="k6"><dt>Limitação</dt><dd>O tempo mediano do cadastro subiu um pouco: antes, metade das execuções morria cedo; agora quase todas vão até a validação final. Os números do painel podem ter até 60 s de atraso. O código é da empresa, então não há repositório para consultar.</dd></div>
+          <div class="k2"><dt>O que eu fiz</dt><dd>Um app em Tauri 2 e Rust que só carrega o web.whatsapp.com dentro do WebView2 do sistema (já vem no Windows 11; se faltar, o instalador baixa), em vez de trazer um navegador próprio. Várias contas, cada uma num perfil separado do WebView2 (cookies, cache e sessão isolados); desfoque de privacidade e modo apresentação em CSS na tela; bloqueio por senha verificado pelo app (PBKDF2, 600 mil iterações); temas; Sincronizar; atualização com um clique. Sem telemetria. CI (formatação, clippy, testes) e release no GitHub Actions.</dd></div>
+          <div class="k3"><dt>O que quebrou e como resolvi</dt><dd>Na versão 1.1, o app ficava acima de 1,1 GB de RAM em segundo plano; na 1.2, a janela sem foco há 1 minuto passa para o alvo de memória baixo do WebView2, e caiu para 153 a 255 MB. Com o desfoque ligado, quando a resposta era um áudio, uma figurinha ou uma mídia sem legenda, o nome do contato citado aparecia: sem texto no balão, o bloco citado fica fora dele, e só a prévia era desfocada. Agora o bloco citado inteiro, o autor e a barra "respondendo a" ficam desfocados.</dd></div>
+          <div class="k4"><dt>O que faria diferente</dt><dd>Mediria a memória com várias contas abertas antes de lançar o recurso. Esse custo ainda não foi medido.</dd></div>
+          <div class="k6"><dt>Limitação</dt><dd>O instalador não tem certificado de empresa, então o SmartScreen do Windows mostra um aviso e alguns antivírus acusam falso positivo. Com a janela em uso, o app oficial ainda gasta menos RAM, e na memória reservada o Lite fica acima em qualquer situação. Só Windows 10 e 11, 64 bits. É o WhatsApp Web oficial dentro de um app leve; projeto pessoal, sem relação com o WhatsApp ou a Meta.</dd></div>
           </dl>
         </details>
       </article>
