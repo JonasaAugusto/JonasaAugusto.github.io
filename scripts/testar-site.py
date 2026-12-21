@@ -17,9 +17,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 falhas = []
 CASOS = ("f5", "iaprovale", "orquestrador")
-PARES = [("index.html", "en/index.html")] + [(f"casos/{c}/index.html", f"en/cases/{c}/index.html") for c in CASOS]
-URL_PT = {"index.html": "", **{f"casos/{c}/index.html": f"casos/{c}/" for c in CASOS}}
-URL_EN = {"en/index.html": "en/", **{f"en/cases/{c}/index.html": f"en/cases/{c}/" for c in CASOS}}
+PARES = [("index.html", "en/index.html")] + [(f"casos/{c}/index.html", f"en/cases/{c}/index.html") for c in CASOS] + [
+    ("whatsapp-lite/index.html", "en/whatsapp-lite/index.html")]
+URL_PT = {"index.html": "", **{f"casos/{c}/index.html": f"casos/{c}/" for c in CASOS}, "whatsapp-lite/index.html": "whatsapp-lite/"}
+URL_EN = {"en/index.html": "en/", **{f"en/cases/{c}/index.html": f"en/cases/{c}/" for c in CASOS}, "en/whatsapp-lite/index.html": "en/whatsapp-lite/"}
+INSTALADOR = "https://github.com/JonasaAugusto/wppcleanoptmized/releases/latest/download/WhatsApp-Lite-Setup.exe"
 
 
 def checa(ok, msg):
@@ -134,6 +136,15 @@ for ppt, pen in PARES:
 for cv in ("cv.html", "cv.en.html"):
     checa(not re.search(r"claude|codex|anthropic", ler(cv), re.I), f"{cv} sem Claude/Codex")
     checa(not re.search(r"\bCEO\b", ler(cv)), f"{cv} sem o título 'CEO'")
+# WhatsApp Lite: o botão baixa direto do link fixo; o card abre a página em nova aba; sem "assinatura" no texto
+for p in ("whatsapp-lite/index.html", "en/whatsapp-lite/index.html"):
+    txt = ler(p)
+    checa(re.search(r'<a class="btn" id="wl-download" data-dl href="' + re.escape(INSTALADOR) + '"', txt) is not None,
+          f"[{p}] botão principal aponta para o link fixo do instalador")
+    checa(not re.search(r"assinatura|assinad|assinar|signed|signature", txt, re.I), f"[{p}] sem 'assinatura' no texto")
+for p, alvo in (("index.html", "whatsapp-lite/"), ("en/index.html", "whatsapp-lite/")):
+    checa(re.search(r'<a class="pcard-go" href="' + re.escape(alvo) + r'" target="_blank" rel="noopener"', ler(p)) is not None,
+          f"[{p}] card do WhatsApp Lite abre a página de download em nova aba")
 site = ler("index.html") + ler("en/index.html")
 checa(not re.search(r"\bCEO\b|vibe coding", site), "site sem 'CEO' nem 'vibe coding'")
 sys.exit(1 if falhas else 0)

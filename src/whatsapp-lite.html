@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="WhatsApp Lite for Windows PC | Jonas Augusto">WhatsApp Lite para PC com Windows | Jonas Augusto</title>
+  <meta name="description" content="Baixe o WhatsApp Lite: um app de ~5 MB para PC com Windows 10 e 11, com o WhatsApp Web oficial por dentro. Várias contas, desfoque de privacidade e bloqueio por senha. Grátis, sem anúncio e de código aberto." data-en-content="Download WhatsApp Lite: a ~5 MB app for Windows 10 and 11 PCs, with the official WhatsApp Web inside. Multiple accounts, privacy blur and password lock. Free, ad-free and open source.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://jonasaaugusto.github.io/whatsapp-lite/" data-en-href="https://jonasaaugusto.github.io/en/whatsapp-lite/">
+  <link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/whatsapp-lite/">
+  <link rel="alternate" hreflang="en" href="https://jonasaaugusto.github.io/en/whatsapp-lite/">
+  <link rel="alternate" hreflang="x-default" href="https://jonasaaugusto.github.io/whatsapp-lite/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/whatsapp-lite/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/whatsapp-lite/icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR" data-en-content="en_US">
+  <meta property="og:site_name" content="Jonas Augusto">
+  <meta property="og:title" content="WhatsApp Lite para PC com Windows" data-en-content="WhatsApp Lite for Windows PC">
+  <meta property="og:description" content="Um app de ~5 MB com o WhatsApp Web oficial por dentro: várias contas, desfoque de privacidade e bloqueio por senha. Grátis e sem anúncio." data-en-content="A ~5 MB app with the official WhatsApp Web inside: multiple accounts, privacy blur and password lock. Free and ad-free.">
+  <meta property="og:image" content="https://jonasaaugusto.github.io/assets/img/whatsapp-lite/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WhatsApp Lite 1.3: várias contas do WhatsApp num app leve para Windows" data-en-content="WhatsApp Lite 1.3: multiple WhatsApp accounts in a lightweight Windows app">
+  <meta property="og:url" content="https://jonasaaugusto.github.io/whatsapp-lite/" data-en-content="https://jonasaaugusto.github.io/en/whatsapp-lite/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jonasaaugusto.github.io/assets/img/whatsapp-lite/og.jpg">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      d.setAttribute('data-theme', t);
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    /* Página de download do WhatsApp Lite: tokens do site, nenhuma cor nova.
+       O ponto memorável é a régua de espaço em disco, em escala real (219 MB contra ~5 MB). */
+    .wl { padding-top: calc(var(--header-h) + clamp(40px, 6vw, 96px)); }
+    .wl-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 56px; align-items: end; padding-bottom: clamp(56px, 7vw, 112px); }
+    .wl-intro { grid-column: 1 / span 7; min-width: 0; }
+    .wl-title { font-size: clamp(3.75rem, 1rem + 8.6vw, 9rem); font-weight: 600; line-height: .86; letter-spacing: -.055em; margin-left: -.04em; }
+    .wl-title span { display: block; }
+    .wl-title span + span { padding-left: clamp(0px, 5vw, 96px); }
+    .wl-lead { margin-top: clamp(28px, 3.4vw, 44px); font-size: var(--t-lead); line-height: 1.3; letter-spacing: -.015em; max-width: 26em; }
+    .wl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .wl-actions .btn:not(.ghost) { --h: 56px; padding: 0 26px; font-size: 1rem; }
+    .wl-ver { display: flex; align-items: center; gap: 10px; margin-top: 20px; color: var(--soft); font-size: var(--t-small); }
+    .wl-ver .dot { flex: none; }
+    .wl-ver .mono, .wl-ver time { color: var(--ink); }
+    .wl-status { min-height: 1.5em; margin-top: 10px; font-size: var(--t-small); color: var(--ink); max-width: 52ch; }
+    .wl-status a, .wl-text a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .wl-status a:hover, .wl-text a:hover { text-decoration-color: var(--ink); }
+
+    /* régua: duas barras na mesma linha de base, altura proporcional ao espaço em disco */
+    .wl-size { grid-column: 9 / span 4; min-width: 0; --h: clamp(240px, 34vw, 440px); }
+    .wl-plot { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 2vw, 28px); align-items: end; border-bottom: 1px solid var(--ink); }
+    .wl-col { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+    .wl-val { font-family: var(--mono); font-feature-settings: 'zero', 'tnum'; font-size: clamp(1.25rem, .9rem + 1vw, 1.875rem); font-weight: 440; letter-spacing: -.04em; line-height: 1; margin-bottom: 10px; white-space: nowrap; }
+    .wl-bar { display: block; height: max(4px, calc(var(--h) * var(--v) / 219)); border-radius: 4px 4px 0 0; }
+    .wl-bar.off { background: repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 8px); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .wl-bar.lite { background: var(--ink); }
+    .wl-col.lite .wl-val { color: var(--ink); }
+    .wl-col.off .wl-val { color: var(--soft); }
+    .wl-names { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 2vw, 28px); margin-top: 10px; font-size: var(--t-small); line-height: 1.35; }
+    .wl-names span:first-child { color: var(--soft); }
+    .wl-names span:last-child { font-weight: 560; }
+    .wl-cap { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: var(--t-small); line-height: 1.45; }
+    .wl-cap .link { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); margin-top: 4px; }
+    .wl-cap .link svg, .wl-text .link svg { width: 14px; height: 14px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .wl-bar { transform-origin: 50% 100%; animation: wl-rise 1.5s var(--ease-out) .2s both; }
+    }
+    @keyframes wl-rise { from { transform: scaleY(0); } }
+
+    /* seções */
+    .wl-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; padding: clamp(32px, 4vw, 56px) 0 clamp(56px, 7vw, 112px); border-top: 1px solid var(--line-strong); }
+    .wl-h2 { grid-column: 1 / span 4; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+    .wl-body { grid-column: 5 / span 8; min-width: 0; }
+    .wl-feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 48px); }
+    .wl-feat > div { display: grid; align-content: start; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+    .wl-feat dt, .wl-req dt { font-weight: 600; letter-spacing: -.01em; }
+    .wl-feat dd, .wl-req dd { color: var(--soft); max-width: 48ch; line-height: 1.5; }
+    kbd { font-family: var(--mono); font-size: .8125em; color: var(--ink); padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 5px; white-space: nowrap; }
+    .wl-note { margin-top: 28px; color: var(--soft); max-width: 62ch; }
+
+    .wl-install { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
+    .wl-steps { grid-column: 1 / span 4; counter-reset: wl; display: grid; gap: 0; align-content: start; align-self: start; }
+    .wl-steps li { counter-increment: wl; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--line-strong); line-height: 1.5; }
+    .wl-steps li::before { content: counter(wl); font-family: var(--mono); font-size: .875rem; color: var(--soft); padding-top: .2em; }
+    .wl-steps strong { font-weight: 600; }
+    .wl-why { grid-column: 5 / span 4; padding: 14px 0 0 20px; border-left: 2px solid var(--ink); }
+    .wl-why h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.015em; margin-bottom: 10px; }
+    .wl-text p { color: var(--soft); max-width: 60ch; }
+    .wl-text p + p { margin-top: 12px; }
+    .wl-text strong { color: var(--ink); font-weight: 560; }
+    .wl-text code { font-family: var(--mono); font-size: .875em; color: var(--ink); overflow-wrap: anywhere; }
+    .wl-text .link { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); }
+    .wl-req { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 40px); }
+    .wl-req > div { display: grid; align-content: start; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9375rem; }
+
+    .wl-end { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; align-items: end; padding: clamp(32px, 4vw, 56px) 0 clamp(40px, 5vw, 72px); border-top: 1px solid var(--line-strong); }
+    .wl-by { grid-column: 1 / span 7; font-size: clamp(2rem, 1rem + 3.4vw, 4.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+    .wl-legal { grid-column: 9 / span 4; color: var(--soft); font-size: var(--t-small); line-height: 1.5; }
+
+    @media (max-width: 1100px) {
+      .wl-intro { grid-column: 1 / -1; }
+      .wl-size { grid-column: 1 / span 7; --h: 300px; }
+      .wl-h2, .wl-body { grid-column: 1 / -1; }
+      .wl-by { grid-column: 1 / -1; }
+      .wl-legal { grid-column: 1 / span 8; }
+    }
+    @media (max-width: 720px) {
+      .wl { padding-top: calc(var(--header-h) + 36px); }
+      .wl-hero { row-gap: 44px; }
+      .wl-title span + span { padding-left: 0; }
+      .wl-actions .btn { flex: 1 1 100%; justify-content: center; }
+      .wl-size { grid-column: 1 / -1; --h: 220px; }
+      .wl-feat { grid-template-columns: 1fr; }
+      .wl-steps, .wl-why { grid-column: 1 / -1; }
+      .wl-req { grid-template-columns: 1fr 1fr; }
+      .wl-legal { grid-column: 1 / -1; }
+    }
+    @media (max-width: 400px) {
+      .wl-req { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+<!--include:case-header-->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v9M3.5 7.5L8 12l4.5-4.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <main id="conteudo" class="wrap wl">
+    <section class="wl-hero" aria-labelledby="wl-t">
+      <div class="wl-intro">
+        <h1 class="wl-title" id="wl-t"><span>WhatsApp</span><span>Lite</span></h1>
+        <p class="wl-lead" data-en="A ~5 MB app for Windows PCs that I rebuilt from scratch, with the official WhatsApp Web inside. Multiple accounts, privacy blur and password lock, free and ad-free.">Um app de ~5 MB para PC com Windows, que eu refiz do zero com o WhatsApp Web oficial por dentro. Várias contas, desfoque de privacidade e bloqueio por senha, grátis e sem anúncio.</p>
+        <div class="wl-actions">
+          <a class="btn" id="wl-download" data-dl href="https://github.com/JonasaAugusto/wppcleanoptmized/releases/latest/download/WhatsApp-Lite-Setup.exe"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-en="Download for Windows">Baixar para Windows</span></a>
+          <a class="btn ghost" href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener"><span data-en="See the code">Ver o código</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh" data-en="(opens in a new tab)">(abre em nova aba)</span></a>
+        </div>
+        <p class="wl-ver"><span class="dot" aria-hidden="true"></span><span data-en-html="Version &lt;span class=&quot;mono&quot; id=&quot;wl-ver&quot;&gt;1.3.1&lt;/span&gt;, from &lt;time id=&quot;wl-date&quot; datetime=&quot;2026-12-21&quot;&gt;Dec 21, 2026&lt;/time&gt;. Windows 10 and 11, 64-bit.">Versão <span class="mono" id="wl-ver">1.3.1</span>, de <time id="wl-date" datetime="2026-12-21">21/12/2026</time>. Windows 10 e 11, 64 bits.</span></p>
+        <p class="wl-status" id="wl-status" role="status"></p>
+      </div>
+
+      <figure class="wl-size">
+        <p class="vh" data-en="Disk space: official WhatsApp for PC, 219 MB; WhatsApp Lite, about 5 MB.">Espaço em disco: WhatsApp para PC (oficial), 219 MB; WhatsApp Lite, cerca de 5 MB.</p>
+        <div aria-hidden="true">
+          <div class="wl-plot">
+            <div class="wl-col off"><span class="wl-val">219 MB</span><span class="wl-bar off" style="--v:219"></span></div>
+            <div class="wl-col lite"><span class="wl-val">~5 MB</span><span class="wl-bar lite" style="--v:5"></span></div>
+          </div>
+          <div class="wl-names"><span data-en="WhatsApp for PC (official)">WhatsApp para PC (oficial)</span><span>WhatsApp Lite</span></div>
+        </div>
+        <figcaption class="wl-cap"><span data-en="Disk space of the installed app, to scale. Measured by me on 12/11/2026, on Windows 11.">Espaço em disco do app instalado, em escala. Medi em 11/12/2026, no Windows 11.</span><br><a class="link" href="https://github.com/JonasaAugusto/wppcleanoptmized#desempenho-medido-n%C3%A3o-estimado" target="_blank" rel="noopener"><span data-en="See the measurement">Ver a medição</span><svg aria-hidden="true"><use href="#i-ne"/></svg><span class="vh" data-en="(opens in a new tab)">(abre em nova aba)</span></a></figcaption>
+      </figure>
+    </section>
+
+    <section class="wl-sec" aria-labelledby="wl-feat-t">
+      <h2 class="wl-h2" id="wl-feat-t" data-en="What it does">O que ele faz</h2>
+      <div class="wl-body">
+        <dl class="wl-feat">
+          <div><dt data-en="Multiple accounts in one app">Várias contas no mesmo app</dt><dd data-en="A WhatsApp button with + in the sidebar opens the QR code for one more account, with no limit. Each account keeps its own session, and messages, notifications and calls arrive in all of them.">Um botão do WhatsApp com + na barra lateral abre o QR code de mais uma conta, sem limite. Cada conta tem a sessão separada, e mensagens, notificações e chamadas chegam em todas.</dd></div>
+          <div><dt data-en="Privacy blur">Desfoque de privacidade</dt><dd data-en-html="Blurs names, messages and photos, quotes included. &lt;kbd&gt;Ctrl+Shift+X&lt;/kbd&gt; turns it on and off.">Desfoca nomes, mensagens e fotos, inclusive nas citações. <kbd>Ctrl+Shift+X</kbd> liga e desliga.</dd></div>
+          <div><dt data-en="Presentation mode">Modo apresentação</dt><dd data-en-html="&lt;kbd&gt;Ctrl+Shift+P&lt;/kbd&gt; blurs everything at once, for sharing your screen.">Com <kbd>Ctrl+Shift+P</kbd>, desfoca tudo de uma vez para você compartilhar a tela.</dd></div>
+          <div><dt data-en="Password lock">Bloqueio por senha</dt><dd data-en-html="One password for the whole app: when locked, no account shows. Lock on open, after some idle minutes or right away with &lt;kbd&gt;Ctrl+Shift+L&lt;/kbd&gt;.">Uma senha para o app inteiro: bloqueado, nenhuma conta aparece. Bloqueie ao abrir, depois de alguns minutos parado ou na hora com <kbd>Ctrl+Shift+L</kbd>.</dd></div>
+          <div><dt data-en="Your own colors">Tema com as suas cores</dt><dd data-en="Pick the color of 11 areas or use a ready-made theme, and export it to another PC.">Escolha a cor de 11 áreas ou use um tema pronto, e leve para outro PC exportando o arquivo.</dd></div>
+          <div><dt data-en="Sync">Sincronizar</dt><dd data-en="In the ⋮ menu: reloads WhatsApp Web cleanly, without logging out, so it reconnects and gets what is missing from the phone.">No menu ⋮: recarrega o WhatsApp Web de forma limpa, sem sair da conta, para ele reconectar e receber do celular o que estiver faltando.</dd></div>
+          <div><dt data-en="One-click updates">Atualiza com um clique</dt><dd data-en="When a new version is out, a New update available notice shows up. One click installs and restarts the app; during a call, it waits.">Quando sai versão nova, aparece o aviso Nova atualização disponível. Um clique instala e reinicia o app; se houver chamada em andamento, ele espera.</dd></div>
+          <div><dt data-en="Less memory in the background">Menos memória em segundo plano</dt><dd data-en="With the window out of focus, 153 to 255 MB of RAM in use, against 746 to 799 MB for the official app. With the window in use, the official app still uses less.">Com a janela sem foco, de 153 a 255 MB de RAM em uso, contra 746 a 799 MB do app oficial. Com a janela em uso, o oficial ainda gasta menos.</dd></div>
+        </dl>
+        <p class="wl-note" data-en="It only loads web.whatsapp.com, has no telemetry and does not read your conversations: theme and blur are just CSS on screen.">Ele só carrega o web.whatsapp.com, não tem telemetria e não lê suas conversas: o tema e o desfoque são só CSS aplicado na tela.</p>
+      </div>
+    </section>
+
+    <section class="wl-sec" id="instalar" aria-labelledby="wl-inst-t">
+      <h2 class="wl-h2" id="wl-inst-t" data-en="Install">Instalar</h2>
+      <div class="wl-body wl-install">
+        <ol class="wl-steps wl-text">
+          <li><span data-en-html="&lt;a href=&quot;https://github.com/JonasaAugusto/wppcleanoptmized/releases/latest/download/WhatsApp-Lite-Setup.exe&quot; data-dl&gt;Download the installer&lt;/a&gt; and open the file."><a href="https://github.com/JonasaAugusto/wppcleanoptmized/releases/latest/download/WhatsApp-Lite-Setup.exe" data-dl>Baixe o instalador</a> e abra o arquivo.</span></li>
+          <li><span data-en-html="If Windows shows &lt;strong&gt;Windows protected your PC&lt;/strong&gt;, click &lt;strong&gt;More info&lt;/strong&gt; and then &lt;strong&gt;Run anyway&lt;/strong&gt;.">Se aparecer <strong>O Windows protegeu o computador</strong>, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</span></li>
+          <li><span data-en-html="On your phone, open WhatsApp, go to &lt;strong&gt;Linked devices&lt;/strong&gt; and scan the QR code. The login stays saved.">No celular, abra o WhatsApp, vá em <strong>Aparelhos conectados</strong> e escaneie o QR code. O login fica salvo.</span></li>
+        </ol>
+        <div class="wl-why wl-text">
+          <h3 data-en="Why Windows may warn you">Por que o Windows pode avisar</h3>
+          <p data-en="The installer has no company certificate, the paid certificate Windows uses to recognize the publisher. Without it, SmartScreen shows the blue warning and some antivirus programs get suspicious.">O instalador não tem certificado de empresa, o certificado pago que o Windows usa para reconhecer quem publicou. Sem ele, o SmartScreen mostra o aviso azul e alguns antivírus desconfiam.</p>
+          <p data-en-html="Kaspersky, for example, flags &lt;code&gt;HEUR:Trojan.Win64.Convagent.gen&lt;/code&gt;. HEUR means heuristic: it judges by the shape of the file, and this is a common false positive for Rust apps without a certificate.">O Kaspersky, por exemplo, acusa <code>HEUR:Trojan.Win64.Convagent.gen</code>. HEUR quer dizer heurística: ele julga pelo formato do arquivo, e esse é um falso positivo comum em apps feitos em Rust sem certificado.</p>
+          <p data-en-html="The code is open: you can read all of it, and build it yourself, &lt;a href=&quot;https://github.com/JonasaAugusto/wppcleanoptmized&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;on GitHub&lt;/a&gt;.">O código é aberto: dá para ler tudo, e compilar você mesmo, <a href="https://github.com/JonasaAugusto/wppcleanoptmized" target="_blank" rel="noopener">no GitHub</a>.</p>
+        </div>
+        <dl class="wl-req">
+          <div><dt data-en="System">Sistema</dt><dd data-en="Windows 10 or 11, 64-bit.">Windows 10 ou 11, 64 bits.</dd></div>
+          <div><dt>WebView2</dt><dd data-en="Already part of Windows 11. If it is missing, the installer downloads it.">Já vem no Windows 11. Se faltar, o instalador baixa.</dd></div>
+          <div><dt data-en="Permission">Permissão</dt><dd data-en="No administrator needed: it installs just for your user.">Não precisa de administrador: instala só para o seu usuário.</dd></div>
+          <div><dt data-en="Updates">Atualizações</dt><dd data-en="They arrive inside the app, with no reinstall.">Chegam pelo próprio app, sem reinstalar.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wl-end" aria-label="Autoria" data-en-aria="Authorship">
+      <p class="wl-by">by Jonas Augusto</p>
+      <p class="wl-legal" data-en="Personal, open-source project, not affiliated with WhatsApp or Meta. “WhatsApp” and its logo are trademarks of Meta Platforms, Inc.">Projeto pessoal e de código aberto, sem relação com o WhatsApp ou a Meta. “WhatsApp” e o logotipo são marcas registradas da Meta Platforms, Inc.</p>
+    </section>
+  </main>
+<!--include:case-footer-->
+  <script>
+    /* Versão e data lidas da API pública do GitHub; se falhar ou limitar, fica o texto fixo da página.
+       O botão sempre aponta para o link fixo do último instalador; só muda se o release não tiver esse arquivo. */
+    (function () {
+      'use strict';
+      var d = document, en = d.documentElement.lang === 'en';
+      var API = 'https://api.github.com/repos/JonasaAugusto/wppcleanoptmized/releases/latest';
+      var FIXO = 'WhatsApp-Lite-Setup.exe', CHAVE = 'wl-release', TTL = 30 * 60 * 1000;
+      var ver = d.getElementById('wl-ver'), data = d.getElementById('wl-date'), status = d.getElementById('wl-status');
+
+      function fmt(iso) {
+        var t = new Date(iso);
+        if (isNaN(t)) return null;
+        try {
+          return new Intl.DateTimeFormat(en ? 'en-US' : 'pt-BR', en ? { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Sao_Paulo' } : { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(t);
+        } catch (e) { return null; }
+      }
+      function aplicar(r) {
+        if (!r || !/^v?\d+\.\d+\.\d+$/.test(r.tag || '')) return;
+        if (ver) ver.textContent = r.tag.replace(/^v/, '');
+        var f = r.date && fmt(r.date);
+        if (data && f) { data.textContent = f; data.setAttribute('datetime', r.date.slice(0, 10)); }
+        if (r.url) d.querySelectorAll('a[data-dl]').forEach(function (a) { a.href = r.url; });
+      }
+      function ler(j) {
+        var assets = j.assets || [], url = null, tem = false;
+        assets.forEach(function (a) { if (a.name === FIXO) tem = true; });
+        if (!tem) assets.forEach(function (a) { if (!url && /x64-setup\.exe$/i.test(a.name)) url = a.browser_download_url; });
+        return { tag: j.tag_name, date: j.published_at, url: url, t: Date.now() };
+      }
+      var salvo = null;
+      try { salvo = JSON.parse(sessionStorage.getItem(CHAVE)); } catch (e) {}
+      if (salvo && Date.now() - salvo.t < TTL) aplicar(salvo);
+      else if (window.fetch) {
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = ctl && setTimeout(function () { ctl.abort(); }, 5000);
+        fetch(API, { headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+          .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+          .then(function (j) { var r = ler(j); aplicar(r); try { sessionStorage.setItem(CHAVE, JSON.stringify(r)); } catch (e) {} })
+          .catch(function () {})
+          .then(function () { if (timer) clearTimeout(timer); });
+      }
+
+      /* depois do clique: confirma que o download começou e oferece o mesmo link de novo */
+      function link(href, texto, dl) {
+        var a = d.createElement('a'); a.href = href; a.textContent = texto;
+        if (dl) a.setAttribute('data-dl', '');
+        return a;
+      }
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-dl]');
+        if (!a || !status) return;
+        status.textContent = '';
+        status.append(
+          en ? 'The download has started. Didn’t start? ' : 'O download começou. Não começou? ',
+          link(a.href, en ? 'Download again' : 'Baixe de novo', true),
+          en ? '. Then open the file and follow the ' : '. Depois, abra o arquivo e siga os passos de ',
+          link('#instalar', en ? 'install steps' : 'instalação'),
+          '.'
+        );
+      });
+    })();
+  </script>
+</body>
+</html>

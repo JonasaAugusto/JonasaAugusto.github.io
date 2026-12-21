@@ -677,6 +677,7 @@ a.ctrl { text-decoration: none; }
   .js .pcards li { --i: 0; }
   .js .pcards li:nth-child(2) { --i: 1.5; }
   .js .pcards li:nth-child(3) { --i: 3; }
+  .js .pcards li:nth-child(4) { --i: 4.5; }
 
   @supports (animation-timeline: view()) {
     .footer-word { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
@@ -831,3 +832,28 @@ code.case-stack { display: inline-block; padding: 6px 10px; border-radius: 6px; 
 @media (max-width: 720px) { .about-dialog { width: calc(100vw - 16px); } }
 .hero-actions.about-wrap { display: grid; grid-template-columns: repeat(4, max-content); width: max-content; }
 .hero-actions.about-wrap .btn-about { grid-column: 2 / 4; justify-content: center; }
+
+/* ---------- WhatsApp Lite em destaque (21/12/2026) ----------
+   Único card com imagem e com dois destinos: o card inteiro abre a página de download em nova aba
+   (link esticado), e "Ver o código" fica por cima dele, levando ao repositório. */
+.pcard-wl { position: relative; grid-template-areas: 'h b m' 'i b m'; align-items: start; }
+.pcard-wl > h3 { grid-area: h; align-self: baseline; }
+.pcard-wl > .pcard-body { grid-area: b; }
+.pcard-wl > .pcard-meta { grid-area: m; }
+.pcard-img { grid-area: i; width: 100%; max-width: 380px; height: auto; aspect-ratio: 40 / 21; margin-top: 10px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); background: var(--ui-bg); }
+.pcard-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; }
+.pcard-go, .pcard-code { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--ink); font-size: .9375rem; font-weight: 560; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); transition: text-decoration-color .2s; }
+.pcard-code { position: relative; z-index: 1; font-weight: 500; }
+.pcard-go svg, .pcard-code svg { width: 14px; height: 14px; }
+.pcard-go::after { content: ''; position: absolute; inset: 0; z-index: 0; }
+.pcard-go:hover, .pcard-code:hover, .pcard-wl:hover .pcard-go { text-decoration-color: var(--ink); }
+.pcard-go:focus-visible { outline: 0; }
+.pcard-wl:has(.pcard-go:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+@supports not selector(:has(a)) { .pcard-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } }
+@media (max-width: 1100px) {
+  .pcard-wl { grid-template-areas: 'h b' 'i b' 'm m'; }
+}
+@media (max-width: 720px) {
+  .pcard-wl { grid-template-areas: 'h' 'i' 'b' 'm'; }
+  .pcard-img { max-width: 420px; margin-top: 4px; }
+}

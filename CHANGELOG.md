@@ -2,6 +2,11 @@
 
 ## [Não publicado] - 1.1.0
 
+### WhatsApp Lite: página de download e card em destaque (21/12/2026)
+- Página nova `/whatsapp-lite/` (EN: `/en/whatsapp-lite/`), gerada de `src/whatsapp-lite.html`: botão "Baixar para Windows" no link fixo do último instalador (`releases/latest/download/WhatsApp-Lite-Setup.exe`), versão e data lidas da API pública do GitHub ao abrir (texto fixo 1.3.1 se a API falhar ou limitar), régua em escala do espaço em disco (~5 MB contra 219 MB do oficial, medido em 11/12/2026), recursos, passos de instalação com o aviso do SmartScreen e do antivírus (falso positivo do Kaspersky), requisitos e aviso de não afiliação. CSS próprio só nesta página; favicon e og:image do app em `assets/img/whatsapp-lite/`.
+- "Em destaque": WhatsApp Lite como primeiro card, com imagem; o card abre a página de download em nova aba e "Ver o código" leva ao repositório. Nota da seção: "Três projetos" virou "Quatro projetos".
+- `testar-site.py`: par PT/EN da página nova, botão no link fixo, card com `target="_blank"` e sem "assinatura" na página.
+
 ### Freelancer desde setembro de 2026 (11/12/2026)
 - Experiência "Desenvolvedor Freelancer · Autônomo": início "Jun 2026" virou "Set 2026" (EN: "Sep 2026"); CVs (cv.html, cv.en.html e PDFs) regerados.
 
