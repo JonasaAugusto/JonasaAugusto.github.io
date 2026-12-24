@@ -163,7 +163,9 @@ for p in ("featherbox/index.html", "en/featherbox/index.html"):
     txt = ler(p)
     checa(re.search(r'<a class="btn" id="wl-download" data-dl href="' + re.escape(INSTALADOR_FB) + '"', txt) is not None,
           f"[{p}] botão principal aponta para o link fixo do instalador")
-    checa(not re.search(r"assinatura|assinad|assinar|signed|signature", txt, re.I), f"[{p}] sem 'assinatura' no texto")
+    checa(not re.search(r"assinatura|assinad|assinar|signed|signature", re.sub(r"confere a assinatura|checks its signature", "", txt), re.I),
+          f"[{p}] 'assinatura' só na conferência da atualização")
+    checa("CONFERIR" not in txt, f"[{p}] sem trecho marcado para conferir")
     checa(not re.search(r"whatsapp|wppclean", re.sub(r"<style>.*?</style>", "", txt, flags=re.S), re.I), f"[{p}] sem resto da página do WhatsApp Lite")
     checa("Windows 11, 64" in txt and "Windows 10" not in txt, f"[{p}] só Windows 11")
 for p in ("index.html", "en/index.html"):

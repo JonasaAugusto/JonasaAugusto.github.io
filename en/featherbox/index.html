@@ -197,7 +197,7 @@
           <div><dt>PDFs, QR codes and folders</dt><dd>Splits and merges PDFs, makes QR codes for Wi-Fi and Pix, shows what is filling your disk and renames in bulk, with preview and undo.</dd></div>
           <div><dt>AI only if you want it</dt><dd>PDF summaries, meeting minutes, translation and Portuguese proofreading use DeepSeek with your own key. The tool shows the exact text and only sends it after you click.</dd></div>
           <div><dt>Temporary trash</dt><dd>What the app creates stays in a temporary area until you save it. Anything you don’t save is deleted after the period you choose.</dd></div>
-          <!-- CONFERIR: atualização --><div><dt>One-click updates</dt><dd>When a new version is out, a notice shows up in the app. One click installs it and restarts.</dd></div>
+          <div><dt>One-click updates</dt><dd>When the <strong>Nova atualização disponível</strong> (new update) notice shows up, click <strong>Atualizar agora</strong>: the app downloads it, checks its signature, installs it and reopens.</dd></div>
         </dl>
         <p class="wl-note">Each tool only loads when you open it. On my computer, with a warm disk, the window shows up in about 1.1 s and the app uses about 145 MB of memory at launch.</p>
       </div>
@@ -218,9 +218,9 @@
         </div>
         <dl class="wl-req">
           <div><dt>System</dt><dd>Windows 11, 64-bit.</dd></div>
-          <div><dt>Disk space</dt><dd>About 490 MB, not counting the optional models.</dd></div>
-          <div><dt>ffmpeg</dt><dd>Only for audio and video. Not included in the app.</dd></div>
-          <!-- CONFERIR: atualização --><div><dt>Updates</dt><dd>They arrive inside the app, with no reinstall.</dd></div>
+          <div><dt>Disk space</dt><dd>Installer of about 125 MB; about 490 MB installed, not counting the optional models.</dd></div>
+          <div><dt>Permission</dt><dd>No administrator needed: it installs just for your user. Uninstalling does not delete your data.</dd></div>
+          <div><dt>Updates</dt><dd>They arrive inside the app. Checking shows GitHub only the access, and you can turn it off in Settings.</dd></div>
         </dl>
       </div>
     </section>
@@ -230,10 +230,10 @@
       <div class="wl-body wl-text">
         <dl class="wl-feat">
           <div><dt>Do my files leave my computer?</dt><dd>The tools work on your computer. Only the ones that need the internet use it, such as the YouTube downloader and Ping, plus the AI ones after you click.</dd></div>
-          <div><dt>Do I have to pay for the AI?</dt><dd>The app is free, and 32 of the 45 tools work without any key. For the others you bring your own DeepSeek key, and DeepSeek bills you for usage.</dd></div>
+          <div><dt>Do I have to pay for the AI?</dt><dd>The app is free, and 32 of the 45 tools work without any key. The others use DeepSeek with your own key, and DeepSeek bills you for usage. Keys and tokens stay encrypted in a SQLite file inside the app’s data.</dd></div>
           <div><dt>Does the AI see my personal data?</dt><dd>Passwords, tokens, CPF numbers, emails and other known formats are replaced with placeholders before sending, but names and addresses get through. Read the preview.</dd></div>
           <div><dt>Can I trust the AI’s answers?</dt><dd>Always check them. So far I have only tested with simulated responses, so I have not measured quality with the real AI yet.</dd></div>
-          <div><dt>Do I need to download anything else?</dt><dd>For transcription, a ~2.9 GB model, through a button in the app. For audio and video, ffmpeg: <kbd>winget install Gyan.FFmpeg</kbd></dd></div>
+          <div><dt>Do I need to download anything else?</dt><dd>For transcription, a ~2.9 GB model, through a button in the app. For audio and video, ffmpeg, which is not included: <kbd>winget install Gyan.FFmpeg</kbd></dd></div>
           <div><dt>Where has it been tested?</dt><dd>Only on my computer, with Windows 11. If something fails on yours, <a href="https://github.com/JonasaAugusto/multitool/issues" target="_blank" rel="noopener">tell me on GitHub</a>.</dd></div>
         </dl>
       </div>
