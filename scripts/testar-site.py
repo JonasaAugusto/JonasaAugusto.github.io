@@ -165,6 +165,7 @@ for p in ("featherbox/index.html", "en/featherbox/index.html"):
           f"[{p}] botão principal aponta para o link fixo do instalador")
     checa(not re.search(r"assinatura|assinad|assinar|signed|signature", txt, re.I), f"[{p}] sem 'assinatura' no texto")
     checa(not re.search(r"whatsapp|wppclean", re.sub(r"<style>.*?</style>", "", txt, flags=re.S), re.I), f"[{p}] sem resto da página do WhatsApp Lite")
+    checa("Windows 11, 64" in txt and "Windows 10" not in txt, f"[{p}] só Windows 11")
 for p in ("index.html", "en/index.html"):
     outros = re.search(r'<details class="others".*?</details>', ler(p), re.S).group(0)
     n = len(re.findall(r"<h3", outros))
