@@ -60,4 +60,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jonasaaugusto.github.io/en/whatsapp-lite/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jonasaaugusto.github.io/whatsapp-lite/"/>
   </url>
+  <url>
+    <loc>https://jonasaaugusto.github.io/featherbox/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/featherbox/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonasaaugusto.github.io/en/featherbox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonasaaugusto.github.io/featherbox/"/>
+  </url>
+  <url>
+    <loc>https://jonasaaugusto.github.io/en/featherbox/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://jonasaaugusto.github.io/featherbox/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jonasaaugusto.github.io/en/featherbox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jonasaaugusto.github.io/featherbox/"/>
+  </url>
 </urlset>

@@ -13,6 +13,7 @@ Saída (raiz do repositório, o que o GitHub Pages serve):
   casos/<slug>/index.html        /casos/<slug>/       estudos de caso em PT
   en/cases/<slug>/index.html     /en/cases/<slug>/    estudos de caso em EN
   whatsapp-lite/index.html       /whatsapp-lite/      página de download do WhatsApp Lite (EN em /en/whatsapp-lite/)
+  featherbox/index.html          /featherbox/         página de download do Featherbox (EN em /en/featherbox/)
   404.html, sitemap.xml
 
 Cada página sai com o CSS inline (css/site.css, sem minificação perigosa) para não haver pedido
@@ -39,7 +40,8 @@ URLS = ("href", "src", "poster")
 CASOS = ("f5", "iaprovale", "orquestrador")
 PAGINAS = [dict(src="index.html", pt="index.html", en="en/index.html")] + [
     dict(src=f"casos/{c}.html", pt=f"casos/{c}/index.html", en=f"en/cases/{c}/index.html", caso=c) for c in CASOS
-] + [dict(src="whatsapp-lite.html", pt="whatsapp-lite/index.html", en="en/whatsapp-lite/index.html")]
+] + [dict(src="whatsapp-lite.html", pt="whatsapp-lite/index.html", en="en/whatsapp-lite/index.html"),
+     dict(src="featherbox.html", pt="featherbox/index.html", en="en/featherbox/index.html")]
 
 
 def relativo(valor):
