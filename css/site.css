@@ -857,3 +857,18 @@ code.case-stack { display: inline-block; padding: 6px 10px; border-radius: 6px; 
   .pcard-wl { grid-template-areas: 'h' 'i' 'b' 'm'; }
   .pcard-img { max-width: 420px; margin-top: 4px; }
 }
+
+/* ---------- Featherbox em "Outros projetos" (24/12/2026) ----------
+   A construção do card do WhatsApp Lite (imagem, texto, prova, Baixar e Ver o código, com o link esticado)
+   dentro das colunas da lista. */
+.others-list .o-dl { position: relative; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); grid-template-areas: 'n b' 'i b'; grid-template-rows: auto 1fr; align-items: start; }
+.o-dl .o-body { grid-area: b; display: grid; gap: 4px; }
+.o-dl .o-body p { font-size: 1rem; line-height: 1.45; }
+.o-dl .o-body .pcard-proof { font-size: .9375rem; font-weight: 520; }
+.o-dl .o-body .o-stack { grid-area: auto; font-size: .8125rem; }
+.o-dl .pcard-links { margin-top: 4px; }
+.o-dl:hover .pcard-go { text-decoration-color: var(--ink); }
+.o-dl:has(.pcard-go:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 720px) {
+  .others-list .o-dl { grid-template-columns: 1fr; grid-template-areas: 'n' 'i' 'b'; grid-template-rows: none; gap: 8px; }
+}
