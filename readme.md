@@ -9,8 +9,8 @@ Portfólio pessoal publicado em [jonasaaugusto.github.io](https://jonasaaugusto.
 
 ## Estrutura
 
-- `src/`: **fonte editável**. `src/index.html` (página única em PT, com a tradução EN em atributos `data-en*`), `src/casos/*.html` (estudos de caso), `src/whatsapp-lite.html` (página de download do WhatsApp Lite), `src/partials/` (cabeçalho e rodapé das páginas de caso) e `src/404.html`
-- `scripts/build.py`: gera as páginas publicadas a partir de `src/`. Rode `python3 scripts/build.py` a cada mudança (e `--check` para conferir). Saída: `index.html`, `en/index.html`, `casos/<caso>/`, `en/cases/<caso>/`, `whatsapp-lite/`, `en/whatsapp-lite/`, `404.html` e `sitemap.xml`, com o CSS inline e os caminhos recalculados. **Não edite esses arquivos à mão.**
+- `src/`: **fonte editável**. `src/index.html` (página única em PT, com a tradução EN em atributos `data-en*`), `src/casos/*.html` (estudos de caso), `src/whatsapp-lite.html` e `src/featherbox.html` (páginas de download do WhatsApp Lite e do Featherbox), `src/partials/` (cabeçalho e rodapé das páginas de caso, estilo das páginas de download) e `src/404.html`
+- `scripts/build.py`: gera as páginas publicadas a partir de `src/`. Rode `python3 scripts/build.py` a cada mudança (e `--check` para conferir). Saída: `index.html`, `en/index.html`, `casos/<caso>/`, `en/cases/<caso>/`, `whatsapp-lite/`, `en/whatsapp-lite/`, `featherbox/`, `en/featherbox/`, `404.html` e `sitemap.xml`, com o CSS inline e os caminhos recalculados. **Não edite esses arquivos à mão.**
 - `scripts/testar-site.py`: testes estruturais (saídas em dia, PT e EN com os mesmos blocos, headings, links e âncoras internas, canonical e hreflang, sem "CEO" nem Claude/Codex fora do Orchestrator)
 - `robots.txt`, `sitemap.xml`, JSON-LD (Person) e `404.html` para SEO e navegação
 - `css/site.css`: tokens (temas claro e escuro, escala de tipo, espaçamento) e todos os estilos; é embutido nas páginas pelo build

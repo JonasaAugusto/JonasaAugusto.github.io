@@ -2,6 +2,12 @@
 
 ## [Não publicado] - 1.1.0
 
+### Featherbox: página de download e entrada em "Outros projetos" (24/12/2026)
+- Página nova `/featherbox/` (EN: `/en/featherbox/`), gerada de `src/featherbox.html` na mesma construção da do WhatsApp Lite: botão "Baixar para Windows" no link fixo do último instalador (`releases/latest/download/Featherbox-Setup.exe`), versão, data e tamanho lidos da API pública do GitHub (sem resposta, a linha mostra só o sistema; sem release, o clique avisa que o instalador ainda não está disponível), régua em escala das 45 ferramentas (32 funcionam sem chave, 13 pedem a chave da DeepSeek), recursos, instalação com o aviso do SmartScreen, requisitos e perguntas. Números do README e das notas da 0.2.0 do Featherbox.
+- "Outros projetos": Featherbox como primeiro item, com imagem, texto, "Baixar para Windows" (nova aba) e "Ver o código"; contador de 4 para 5 projetos. "Em destaque" e os outros itens não mudaram.
+- O estilo das páginas de download saiu de `src/whatsapp-lite.html` para `src/partials/download-css.html`, usado pelas duas; a página do WhatsApp Lite continua igual na tela. Imagens em `assets/img/featherbox/`.
+- `testar-site.py`: par PT/EN da página nova, link fixo do instalador, item em Outros projetos e contador igual ao número de itens.
+
 ### Projetos: WhatsApp Lite no lugar da F5 Tecnologia (21/12/2026)
 - Seção Projetos: o artigo da F5 (`#proj-f5`) saiu e o do WhatsApp Lite (`#proj-wpplite`) entrou na mesma posição, depois do Orchestrator, no mesmo padrão: "Baixar para Windows" (página de download na mesma aba, com a seta, como o "Estudo de caso" dos outros artigos) e "Código no GitHub"; a versão (1.3.1) fica só no Resultado, não no subtítulo; Problema e Resultado à vista (219 MB contra ~5 MB em disco, RAM em segundo plano medida na 1.2, com uma conta, em 11/12/2026, 34 testes em Rust); em Ver detalhes, o que fiz, o que quebrou (RAM da 1.1; nome do contato citado quando a resposta era áudio, figurinha ou mídia sem legenda, como no commit b73535e do wppcleanoptmized), o que faria diferente e a limitação (sem certificado de empresa, aviso do SmartScreen e falso positivo de antivírus; RAM com a janela em uso; só Windows 10 e 11).
 - "Em destaque": o card da F5 saiu; o card do WhatsApp Lite continua em primeiro, com o id `dest-wpplite` (o `proj-wpplite` agora é do artigo) e um terceiro link, "Detalhes", que leva ao artigo. Nota da seção voltou a "Três projetos".
