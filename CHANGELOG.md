@@ -2,6 +2,10 @@
 
 ## [Não publicado] - 1.1.0
 
+### Featherbox à vista em Projetos (28/12/2026)
+- Saiu da lista recolhida "Outros projetos" (contador de 5 para 4) e virou um artigo menor (`#proj-featherbox`) logo abaixo do WhatsApp Lite, com imagem, "Baixar para Windows" e "Código no GitHub".
+- `testar-site.py`: posição, botões e ausência na lista recolhida (PT/EN).
+
 ### Featherbox: página de download e entrada em "Outros projetos" (24/12/2026)
 - Página nova `/featherbox/` (EN: `/en/featherbox/`), gerada de `src/featherbox.html` na mesma construção da do WhatsApp Lite: botão "Baixar para Windows" no link fixo do último instalador (`releases/latest/download/Featherbox-Setup.exe`), versão, data e tamanho lidos da API pública do GitHub (sem resposta, a linha mostra só o sistema; sem release, o clique avisa que o instalador ainda não está disponível), régua em escala das 45 ferramentas (32 funcionam sem chave, 13 pedem a chave da DeepSeek), recursos, instalação com o aviso do SmartScreen, requisitos e perguntas. Números do README e das notas da 0.2.0 do Featherbox; atualização pelo app, instalação sem administrador e tamanho do instalador (~125 MB) conferidos no código da próxima versão.
 - "Outros projetos": Featherbox como primeiro item, com imagem, texto, "Baixar para Windows" (nova aba) e "Ver o código"; contador de 4 para 5 projetos. "Em destaque" e os outros itens não mudaram.

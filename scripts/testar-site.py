@@ -158,7 +158,7 @@ for p, alvo in (("index.html", "whatsapp-lite/"), ("en/index.html", "whatsapp-li
     art = re.search(r'<article id="proj-wpplite".*?</article>', proj, re.S).group(0)
     checa(not re.search(r"resposta a áudio|replying to an audio", art), f"[{p}] bug do desfoque descrito como resposta que É áudio/figurinha/mídia")
     checa('id="proj-f5"' not in ler(p) and '#proj-f5' not in ler(p), f"[{p}] sem artigo nem link para #proj-f5")
-# Featherbox: mesma página de download, e a entrada em "Outros projetos" na construção do card do WhatsApp Lite
+# Featherbox: mesma página de download, e o artigo menor em Projetos, abaixo do WhatsApp Lite
 for p in ("featherbox/index.html", "en/featherbox/index.html"):
     txt = ler(p)
     checa(re.search(r'<a class="btn" id="wl-download" data-dl href="' + re.escape(INSTALADOR_FB) + '"', txt) is not None,
@@ -172,11 +172,13 @@ for p in ("index.html", "en/index.html"):
     outros = re.search(r'<details class="others".*?</details>', ler(p), re.S).group(0)
     n = len(re.findall(r"<h3", outros))
     checa(re.search(rf'<span class="others-c">{n} (projetos|projects)</span>', outros) is not None, f"[{p}] contador de Outros projetos bate com a lista ({n})")
-    fb = re.search(r'<li class="o-dl" id="outro-featherbox">.*?</li>', outros, re.S)
-    checa(fb is not None and '<img class="pcard-img" src=' in fb.group(0)
-          and '<a class="pcard-go" href="featherbox/" target="_blank" rel="noopener"' in fb.group(0)
-          and '<a class="pcard-code" href="https://github.com/JonasaAugusto/multitool"' in fb.group(0),
-          f"[{p}] Featherbox em Outros projetos com imagem, Baixar para Windows em nova aba e Ver o código")
+    checa("Featherbox" not in outros, f"[{p}] Featherbox fora da lista recolhida")
+    fb = re.search(r'</article>\s*<article id="proj-featherbox" class="proj proj-sm".*?</article>\s*<details class="others"', ler(p), re.S)
+    checa(fb is not None and ler(p).index('id="proj-wpplite"') < fb.start()
+          and '<img class="proj-sm-img" src=' in fb.group(0)
+          and '<a class="btn sm" href="featherbox/">' in fb.group(0)
+          and '<a class="btn sm ghost" href="https://github.com/JonasaAugusto/multitool"' in fb.group(0),
+          f"[{p}] Featherbox abaixo do WhatsApp Lite, com imagem, Baixar para Windows e Código no GitHub")
 site = ler("index.html") + ler("en/index.html")
 checa(not re.search(r"\bCEO\b|vibe coding", site), "site sem 'CEO' nem 'vibe coding'")
 sys.exit(1 if falhas else 0)
