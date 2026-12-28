@@ -5,6 +5,9 @@
 ### WhatsApp Lite: outro exemplo em "O que quebrou e como resolvi" (28/12/2026)
 - Saiu o caso do desfoque na mensagem citada; entrou o do mesmo número em duas contas, corrigido na 1.3.2 (PT e EN).
 
+### Featherbox: banner novo (28/12/2026)
+- Sem a tela do app: título grande, a pena do Featherbox e ícones das ferramentas, em PT e EN. Vale também para a imagem de compartilhamento da página de download.
+
 ### Featherbox à vista em Projetos (28/12/2026)
 - Saiu da lista recolhida "Outros projetos" (contador de 5 para 4) e virou um artigo menor (`#proj-featherbox`) logo abaixo do WhatsApp Lite, com imagem, "Baixar para Windows" e "Código no GitHub".
 - `testar-site.py`: posição, botões e ausência na lista recolhida (PT/EN).
